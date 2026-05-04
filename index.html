@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WUAC Action for Christ Uganda | Home</title>
+    <meta name="description" content="WUAC Action for Christ Uganda Limited - Bringing hope, health, and transformation to Mid-Western Uganda through Christ-centered community development.">
+    <link rel="icon" type="image/png" href="WUAC logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#059669',
+                        accent: '#f59e0b',
+                        warm: '#fff7ed',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="font-sans text-slate-700 bg-white">
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <!-- Navbar -->
+    <wuac-navbar active="home">
+    </wuac-navbar>
+
+    <!-- Hero Section -->
+    <section class="relative h-[85vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="WUAC 4.jpeg" alt="Community in Uganda" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-transparent"></div>
+        </div>
+        
+        <div class="relative z-10 container mx-auto px-6 lg:px-12 text-white">
+            <div class="max-w-3xl animate-fade-in-up">
+                <div class="inline-flex items-center gap-3 bg-accent/20 backdrop-blur-sm px-4 py-2 rounded-full mb-6 border border-accent/30">
+                    <img src="WUAC logo.png" alt="WUAC Logo" class="w-6 h-6 object-contain">
+                    <span class="text-sm font-medium tracking-wide uppercase">Christ-Centered Nonprofit</span>
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-bold leading-tight mb-6">
+                    Bringing <span class="text-accent">Hope</span> and <span class="text-secondary">Health</span> to Uganda
+                </h1>
+                <p class="text-xl lg:text-2xl mb-8 text-blue-50 leading-relaxed">
+                    Transforming communities in Mid-Western Uganda through holistic development, medical outreach, and sustainable empowerment since 2008.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="donations.html" class="inline-flex items-center gap-2 bg-accent hover:bg-amber-400 text-primary font-bold px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+                        <span>Support Our Mission</span>
+                        <i data-feather="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="projects.html" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border-2 border-white/30 px-8 py-4 rounded-lg transition-all">
+                        <span>View Our Projects</span>
+                        <i data-feather="play-circle" class="w-5 h-5"></i>
+                    </a>
+                    
+                    <a href="contact.html" class="inline-flex items-center gap-2 bg-accent/80 hover:bg-accent text-primary px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg font-bold">
+                        <span>Get In Touch</span>
+                        <i data-feather="mail" class="w-5 h-5"></i>
+                    </a>
+                    
+                    <a href="join.html" class="inline-flex items-center gap-2 bg-secondary hover:bg-emerald-600 text-white px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg font-bold">
+                        <span>Join Us</span>
+                        <i data-feather="user-plus" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white to-transparent"></div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-warm" id="stats-section">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center group">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
+                        <i data-feather="calendar" class="w-8 h-8 text-primary"></i>
+                    </div>
+                    <div class="text-4xl font-bold text-primary mb-1 counter" data-target="17" data-suffix="+">0</div>
+                    <div class="text-sm font-medium text-slate-600 uppercase tracking-wide">Years of Service</div>
+                </div>
+                <div class="text-center group">
+                    <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary/20 transition-colors">
+                        <i data-feather="users" class="w-8 h-8 text-secondary"></i>
+                    </div>
+                    <div class="text-4xl font-bold text-secondary mb-1 counter" data-target="200" data-suffix="+">0</div>
+                    <div class="text-sm font-medium text-slate-600 uppercase tracking-wide">Lives Impacted</div>
+                </div>
+                <div class="text-center group">
+                    <div class="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-accent/20 transition-colors">
+                        <i data-feather="map-pin" class="w-8 h-8 text-accent"></i>
+                    </div>
+                    <div class="text-4xl font-bold text-accent mb-1 counter" data-target="17" data-suffix="+">0</div>
+                    <div class="text-sm font-medium text-slate-600 uppercase tracking-wide">Communities Served</div>
+                </div>
+                <div class="text-center group">
+                    <div class="w-16 h-16 bg-purple-500/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-purple-500/20 transition-colors">
+                        <i data-feather="activity" class="w-8 h-8 text-purple-600"></i>
+                    </div>
+                    <div class="text-4xl font-bold text-purple-600 mb-1 counter" data-target="3" data-suffix="+">0</div>
+                    <div class="text-sm font-medium text-slate-600 uppercase tracking-wide">Active Projects</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-secondary font-semibold tracking-wider uppercase text-sm">Our Approach</span>
+                <h2 class="text-4xl font-bold text-slate-800 mt-3 mb-4">Holistic Transformation Through Christ</h2>
+                <p class="text-lg text-slate-600">We believe in addressing the spiritual, physical, and economic needs of communities to create lasting change rooted in faith and dignity.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-warm rounded-2xl p-8 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-orange-100">
+                    <div class="w-14 h-14 bg-primary rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-primary/20">
+                        <i data-feather="cross" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Spiritual Growth</h3>
+                    <p class="text-slate-600 leading-relaxed">Nurturing faith and discipleship through church partnerships, Bible training, and Christ-centered community fellowship.</p>
+                </div>
+                
+                <div class="bg-warm rounded-2xl p-8 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-orange-100">
+                    <div class="w-14 h-14 bg-secondary rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-secondary/20">
+                        <i data-feather="heart-pulse" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Health & Wellness</h3>
+                    <p class="text-slate-600 leading-relaxed">Providing medical outreach, health education, and our flagship Total Health and Hope Initiative to underserved communities.</p>
+                </div>
+                
+                <div class="bg-warm rounded-2xl p-8 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 border border-orange-100">
+                    <div class="w-14 h-14 bg-accent rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-accent/20">
+                        <i data-feather="trending-up" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Economic Empowerment</h3>
+                    <p class="text-slate-600 leading-relaxed">Building sustainable livelihoods through skills training, microfinance, and agricultural support for families.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Program Highlight -->
+    <section class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <img src="WUAC 1.jpeg" alt="Total Health Initiative" class="rounded-2xl shadow-2xl w-full">
+                        <div class="absolute -bottom-6 -right-6 bg-accent text-primary p-6 rounded-xl shadow-lg hidden md:block">
+                            <div class="text-3xl font-bold">15K+</div>
+                            <div class="text-sm font-medium">Patients Treated</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <span class="inline-block bg-secondary/10 text-secondary px-4 py-1 rounded-full text-sm font-semibold mb-4">Flagship Project</span>
+                    <h2 class="text-4xl font-bold text-slate-800 mb-6">Total Health and Hope Initiative</h2>
+                    <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                        Our comprehensive health program bringing mobile clinics, maternal care, and health education to remote villages in Mid-Western Uganda. We believe every person deserves access to quality healthcare and the hope that comes with it.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-slate-700">
+                            <i data-feather="check-circle" class="w-5 h-5 text-secondary"></i>
+                            <span>Mobile medical clinics reaching 30+ villages monthly</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-700">
+                            <i data-feather="check-circle" class="w-5 h-5 text-secondary"></i>
+                            <span>Maternal and child health programs</span>
+                        </li>
+                        <li class="flex items-center gap-3 text-slate-700">
+                            <i data-feather="check-circle" class="w-5 h-5 text-secondary"></i>
+                            <span>Malaria prevention and HIV/AIDS support</span>
+                        </li>
+                    </ul>
+                    <a href="projects.html" class="inline-flex items-center gap-2 text-primary font-bold hover:text-accent transition-colors">
+                        <span>Learn More About This Project</span>
+                        <i data-feather="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-primary text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <img src="WUAC 3.jpeg" alt="Background" class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Stories of Hope</h2>
+                <p class="text-blue-100 text-lg">Hear from the communities we serve</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20">
+                    <i data-feather="quote" class="w-10 h-10 text-accent mb-4"></i>
+                    <p class="text-blue-50 mb-6 italic">"The medical team from WUAC saved my daughter's life during a difficult pregnancy. They didn't just bring medicine—they brought hope and prayed with us."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="Pr Reuben.jpeg" alt="Sarah" class="w-12 h-12 rounded-full object-cover border-2 border-accent">
+                        <div>
+                            <div class="font-bold">Sarah Namukasa</div>
+                            <div class="text-sm text-blue-200">Kiryandongo District</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20">
+                    <i data-feather="quote" class="w-10 h-10 text-accent mb-4"></i>
+                    <p class="text-blue-50 mb-6 italic">"Through WUAC's youth program, I learned carpentry skills and now support my family. They showed me that God has a plan for my life."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="Pr Reuben.jpeg" alt="David" class="w-12 h-12 rounded-full object-cover border-2 border-accent">
+                        <div>
+                            <div class="font-bold">David Ochieng</div>
+                            <div class="text-sm text-blue-200">Youth Graduate, 2023</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20 md:col-span-2 lg:col-span-1">
+                    <i data-feather="quote" class="w-10 h-10 text-accent mb-4"></i>
+                    <p class="text-blue-50 mb-6 italic">"Our village received clean water for the first time thanks to WUAC. But more than that, we received love and the message of Christ's hope."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="Pr Reuben.jpeg" alt="Grace" class="w-12 h-12 rounded-full object-cover border-2 border-accent">
+                        <div>
+                            <div class="font-bold">Grace Auma</div>
+                            <div class="text-sm text-blue-200">Community Leader</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-slate-500 font-medium mb-8 uppercase tracking-widest text-sm">Trusted by Partners Worldwide</p>
+            <div class="flex flex-wrap justify-center items-center gap-12 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="h-12 w-32 bg-slate-200 rounded flex items-center justify-center font-bold text-slate-400">Partner 1</div>
+                <div class="h-12 w-32 bg-slate-200 rounded flex items-center justify-center font-bold text-slate-400">Partner 2</div>
+                <div class="h-12 w-32 bg-slate-200 rounded flex items-center justify-center font-bold text-slate-400">Partner 3</div>
+                <div class="h-12 w-32 bg-slate-200 rounded flex items-center justify-center font-bold text-slate-400">Partner 4</div>
+                <div class="h-12 w-32 bg-slate-200 rounded flex items-center justify-center font-bold text-slate-400">Partner 5</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-br from-secondary to-emerald-700 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">Join Us in Transforming Lives</h2>
+            <p class="text-xl text-emerald-100 mb-10 max-w-2xl mx-auto">Your support can bring medical care, education, and hope to families in Mid-Western Uganda. Every donation makes a difference.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="donations.html" class="bg-accent hover:bg-amber-400 text-primary font-bold px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-xl inline-flex items-center gap-2">
+                    <i data-feather="gift" class="w-5 h-5"></i>
+                    <span>Donate Now</span>
+                </a>
+                <a href="join.html" class="bg-white hover:bg-gray-100 text-secondary font-bold px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-xl inline-flex items-center gap-2">
+                    <i data-feather="user-plus" class="w-5 h-5"></i>
+                    <span>Join Us</span>
+                </a>
+                <a href="involved.html#volunteer" class="bg-white/10 hover:bg-white/20 border-2 border-white/30 text-white font-bold px-8 py-4 rounded-lg transition-all inline-flex items-center gap-2">
+                    <i data-feather="heart" class="w-5 h-5"></i>
+                    <span>Volunteer</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <wuac-footer></wuac-footer>
+
+    <script src="script.js"></script>
+    <script>feather.replace();</script>
+</body>
+</html>

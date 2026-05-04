@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | WUAC Action for Christ Uganda</title>
+    <meta name="description" content="Learn about WUAC Action for Christ Uganda Limited, our history, mission, vision, and the team serving communities in Mid-Western Uganda.">
+    <link rel="icon" type="image/png" href="WUAC logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#059669',
+                        accent: '#f59e0b',
+                        warm: '#fff7ed',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+/* ============================================
+   WUAC Uganda Service Area Map Component
+   ============================================ */
+
+.wuac-map-section {
+  --wuac-primary: #1e40af;
+  --wuac-secondary: #166534;
+  --wuac-accent: #d97706;
+  --wuac-terrain-green: rgba(34, 139, 34, 0.35);
+  --wuac-terrain-green-hover: rgba(34, 139, 34, 0.5);
+  --wuac-overlay-stroke: rgba(22, 101, 52, 0.6);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.wuac-map-container {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+#wuac-uganda-map {
+  width: 100%;
+  height: 500px;
+  background: #f5f5f0;
+}
+
+.wuac-map-container .leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.wuac-map-container .leaflet-control-zoom a {
+  width: 40px !important;
+  height: 40px !important;
+  line-height: 40px !important;
+  font-size: 18px !important;
+  color: #374151 !important;
+  background: white !important;
+  border: none !important;
+  transition: all 0.2s ease;
+}
+
+.wuac-map-container .leaflet-control-zoom a:hover {
+  background: #f3f4f6 !important;
+  color: #166534 !important;
+}
+
+.service-area-polygon {
+  fill: var(--wuac-terrain-green);
+  fill-opacity: 0.7;
+  stroke: var(--wuac-overlay-stroke);
+  stroke-width: 1.5;
+  stroke-opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+.service-area-polygon:hover {
+  fill: var(--wuac-terrain-green-hover);
+  fill-opacity: 0.85;
+  stroke-width: 2;
+}
+
+.bunyoro-region {
+  fill: rgba(34, 139, 34, 0.32);
+}
+
+.toro-region {
+  fill: rgba(34, 139, 34, 0.38);
+}
+
+.ankole-region {
+  fill: rgba(34, 139, 34, 0.35);
+}
+
+.outreach-region {
+  fill: rgba(34, 139, 34, 0.22);
+}
+
+.district-boundary {
+  fill: none;
+  stroke: rgba(107, 114, 128, 0.4);
+  stroke-width: 0.8;
+  stroke-dasharray: 4, 3;
+}
+
+.wuac-popup .leaflet-popup-content-wrapper {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  padding: 0;
+  overflow: hidden;
+}
+
+.wuac-popup .leaflet-popup-content {
+  margin: 0;
+  padding: 16px 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #374151;
+}
+
+.wuac-popup .leaflet-popup-tip {
+  background: rgba(255, 255, 255, 0.98);
+}
+
+.wuac-popup .leaflet-popup-close-button {
+  color: #6b7280;
+  font-size: 20px;
+  padding: 8px 12px;
+  transition: color 0.2s;
+}
+
+.wuac-popup .leaflet-popup-close-button:hover {
+  color: #dc2626;
+}
+
+.hq-marker-container {
+  position: relative;
+}
+
+.hq-marker-pulse {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(220, 38, 38, 0.15);
+  animation: hqPulse 2s infinite;
+  transform: translate(-50%, -50%);
+  left: 50%;
+  top: 50%;
+}
+
+@keyframes hqPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
+.hq-marker-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+  border: 3px solid white;
+}
+
+.hq-marker-icon::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+  transform: rotate(45deg);
+}
+
+.hq-marker-label {
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(30, 64, 175, 0.95);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.3px;
+}
+
+.district-label {
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #374151;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+}
+
+.district-label::before {
+  display: none;
+}
+
+.district-label-primary {
+  background: rgba(34, 139, 34, 0.9);
+  color: white;
+  font-size: 12px;
+  padding: 5px 12px;
+}
+
+.map-legend {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 16px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  max-width: 220px;
+}
+
+.map-legend h4 {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.legend-color.primary {
+  background: linear-gradient(135deg, rgba(34, 139, 34, 0.5) 0%, rgba(34, 139, 34, 0.35) 100%);
+  border: 2px solid rgba(22, 101, 52, 0.5);
+}
+
+.legend-color.outreach {
+  background: rgba(34, 139, 34, 0.22);
+  border: 1px solid rgba(22, 101, 52, 0.3);
+}
+
+.legend-color.hq {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  border-radius: 50%;
+  position: relative;
+}
+
+.legend-color.hq::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.wuac-map-supporting-text {
+  margin-top: 32px;
+  text-align: center;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wuac-map-supporting-text p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #4b5563;
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 50%, #f0f9ff 100%);
+  padding: 28px 36px;
+  border-radius: 16px;
+  border: 1px solid #d1fae5;
+}
+
+.wuac-map-supporting-text strong {
+  color: #166534;
+  font-weight: 600;
+}
+
+.wuac-map-supporting-text .region-highlight {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.wuac-map-supporting-text .hq-highlight {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.custom-tooltip {
+  background: rgba(17, 24, 39, 0.95);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  border: none;
+}
+
+.custom-tooltip::before {
+  border-top-color: rgba(17, 24, 39, 0.95);
+}
+
+@media (max-width: 768px) {
+  #wuac-uganda-map {
+    height: 400px;
+  }
+  
+  .map-legend {
+    bottom: 12px;
+    left: 12px;
+    padding: 12px 16px;
+    max-width: 180px;
+  }
+  
+  .map-legend h4 {
+    font-size: 11px;
+  }
+  
+  .legend-item {
+    font-size: 11px;
+  }
+  
+  .wuac-map-supporting-text p {
+    font-size: 14px;
+    padding: 20px 24px;
+  }
+}
+    </style>
+</head>
+<body class="font-sans text-slate-700 bg-white">
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    
+    <wuac-navbar active="about"></wuac-navbar>
+
+    <!-- Hero -->
+    <section class="relative h-[50vh] flex items-center justify-center bg-primary">
+        <div class="absolute inset-0 opacity-30">
+            <img src="WUAC 3.jpeg" alt="Uganda Landscape" class="w-full h-full object-cover">
+        </div>
+        <div class="relative z-10 container mx-auto px-6 text-center text-white">
+            <h1 class="text-5xl md:text-6xl font-bold mb-4">Our Story</h1>
+            <p class="text-xl text-blue-100 max-w-2xl mx-auto">Faith in action, hope in motion, love in practice</p>
+            <div class="flex flex-wrap gap-4 mt-8 justify-center">
+                <a href="donations.html" class="inline-flex items-center gap-2 bg-accent hover:bg-amber-400 text-primary font-bold px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+                    <span>Support Our Mission</span>
+                    <i data-feather="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="projects.html" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border-2 border-white/30 px-8 py-4 rounded-lg transition-all">
+                    <span>View Our Projects</span>
+                    <i data-feather="play-circle" class="w-5 h-5"></i>
+                </a>
+                
+                <a href="join.html" class="inline-flex items-center gap-2 bg-secondary hover:bg-emerald-600 text-white px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg font-bold">
+                    <span>Join Us</span>
+                    <i data-feather="user-plus" class="w-5 h-5"></i>
+                </a>
+                
+                <a href="contact.html" class="inline-flex items-center gap-2 bg-accent/80 hover:bg-accent text-primary px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg font-bold">
+                    <span>Get In Touch</span>
+                    <i data-feather="mail" class="w-5 h-5"></i>
+                </a>
+                
+                <a href="index.html" class="inline-flex items-center gap-2 bg-slate-600 hover:bg-slate-700 text-white px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+                    <span>Back to Home</span>
+                    <i data-feather="home" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- History -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <div class="lg:w-1/2">
+                    <img src="WUAC 4.jpeg" alt="WUAC History" class="rounded-2xl shadow-xl w-full">
+                </div>
+                <div class="lg:w-1/2">
+                    <span class="text-secondary font-semibold tracking-wider uppercase text-sm">Since 2008</span>
+                    <h2 class="text-4xl font-bold text-slate-800 mt-3 mb-6">A Journey of Faith and Service</h2>
+                    <p class="text-slate-600 mb-4 leading-relaxed">
+                        WUAC Action for Christ Uganda Limited began with a simple prayer and a profound calling: to demonstrate Christ's love through tangible action in the underserved communities of Mid-Western Uganda.
+                    </p>
+                    <p class="text-slate-600 mb-4 leading-relaxed">
+                        Founded by a group of local church leaders and community activists, we started with small medical outreaches in three villages. Today, we serve over 120 communities, reaching more than 50,000 lives annually through health, education, and economic programs.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        While we are Christ-centered, we serve all people regardless of faith background, believing that every person is created in God's image and deserves dignity, health, and opportunity.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Mission Values -->
+    <section class="py-20 bg-warm">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-primary">
+                    <i data-feather="eye" class="w-10 h-10 text-primary mb-4"></i>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Our Vision</h3>
+                    <p class="text-slate-600">Transformed communities in Mid-Western Uganda living in health, dignity, and hope, experiencing the love of Christ in practical ways.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-secondary">
+                    <i data-feather="target" class="w-10 h-10 text-secondary mb-4"></i>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Our Mission</h3>
+                    <p class="text-slate-600">To demonstrate Christ's love through holistic community development, providing health, education, and economic empowerment to vulnerable populations.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-accent">
+                    <i data-feather="anchor" class="w-10 h-10 text-accent mb-4"></i>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-3">Our Values</h3>
+                    <ul class="text-slate-600 space-y-2">
+                        <li>• Compassion & Inclusion</li>
+                        <li>• Integrity & Transparency</li>
+                        <li>• Excellence & Innovation</li>
+                        <li>• Stewardship & Sustainability</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4">Our Leadership</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">Dedicated servants committed to transforming lives through faith and action</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center group">
+                    <div class="relative mb-4 overflow-hidden rounded-2xl">
+                        <img src="Pr Reuben.jpeg" alt="Executive Director" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-300"></div>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800">Rev. John Mugisha</h4>
+                    <p class="text-secondary font-medium">Executive Director</p>
+                    <p class="text-sm text-slate-500 mt-2">Founding member with 20+ years in community development</p>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="relative mb-4 overflow-hidden rounded-2xl">
+                        <img src="Pr Reuben.jpeg" alt="Programs Director" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800">Dr. Grace Acan</h4>
+                    <p class="text-secondary font-medium">Programs Director</p>
+                    <p class="text-sm text-slate-500 mt-2">Medical doctor overseeing health initiatives</p>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="relative mb-4 overflow-hidden rounded-2xl">
+                        <img src="Pr Reuben.jpeg" alt="Finance Manager" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800">Patrick Okello</h4>
+                    <p class="text-secondary font-medium">Finance & Admin Manager</p>
+                    <p class="text-sm text-slate-500 mt-2">Ensuring transparency and accountability</p>
+                </div>
+                
+                <div class="text-center group">
+                    <div class="relative mb-4 overflow-hidden rounded-2xl">
+                        <img src="Pr Reuben.jpeg" alt="Community Coordinator" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800">Sarah Nambi</h4>
+                    <p class="text-secondary font-medium">Community Coordinator</p>
+                    <p class="text-sm text-slate-500 mt-2">Bridging communities and program implementation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faith Statement -->
+    <section class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6 max-w-4xl text-center">
+            <i data-feather="book-open" class="w-12 h-12 text-primary mx-auto mb-6"></i>
+            <h2 class="text-3xl font-bold text-slate-800 mb-6">Our Faith Foundation</h2>
+            <p class="text-lg text-slate-600 leading-relaxed mb-6">
+                WUAC is unapologetically Christ-centered. We believe that true transformation comes through the love of Jesus Christ, and we serve as His hands and feet in the communities we work with.
+            </p>
+            <p class="text-lg text-slate-600 leading-relaxed mb-8">
+                However, we serve all people regardless of their religious background. We do not discriminate based on faith, ethnicity, or gender. Our programs are open to all, and we respect the dignity and beliefs of every person we encounter.
+            </p>
+            <div class="inline-block bg-primary/10 text-primary px-6 py-3 rounded-full font-medium">
+                "Faith without works is dead" - James 2:26
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Area Map Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4">Our Service Areas</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">Serving communities across Western, Mid-Western, and South-Western Uganda with focused impact in the Bunyoro, Toro, and Ankole sub-regions</p>
+            </div>
+            
+            <div class="wuac-map-section">
+                <div class="wuac-map-container">
+                    <!-- Legend Overlay -->
+                    <div class="map-legend">
+                        <h4>Service Areas</h4>
+                        <div class="legend-item">
+                            <div class="legend-color primary"></div>
+                            <span>Primary Impact Regions</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color outreach"></div>
+                            <span>Extended Outreach</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color hq"></div>
+                            <span>WUAC Headquarters</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Map Element -->
+                    <div id="wuac-uganda-map"></div>
+                </div>
+                
+                <!-- Supporting Text -->
+                <div class="wuac-map-supporting-text">
+                    <p>
+                        <strong>WUAC Action for Christ Uganda Limited</strong> serves communities across 
+                        <span class="region-highlight">Western</span>, <span class="region-highlight">Mid-Western</span>, 
+                        and <span class="region-highlight">South-Western Uganda</span>, with focused impact in the 
+                        <span class="region-highlight">Bunyoro</span>, <span class="region-highlight">Toro</span>, 
+                        and <span class="region-highlight">Ankole</span> sub-regions. Our headquarters is located in 
+                        <span class="hq-highlight">Mbarara</span>, enabling close community engagement and effective coordination.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    <wuac-footer></wuac-footer>
+
+    <script src="script.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+/**
+ * WUAC Uganda Service Area Map
+ * Interactive map component showing service regions with natural terrain styling
+ */
+
+(function() {
+  'use strict';
+  
+  // Bunyoro Sub-Region districts
+  const bunyoroDistricts = [
+    {name: "Masindi", center: [1.6741, 31.7159], boundaries: [[1.82, 31.55], [1.82, 31.88], [1.52, 31.88], [1.52, 31.55], [1.58, 31.50], [1.75, 31.50]]},
+    {name: "Hoima", center: [1.4331, 31.3522], boundaries: [[1.58, 31.20], [1.65, 31.55], [1.35, 31.60], [1.22, 31.35], [1.30, 31.10], [1.50, 31.15]]},
+    {name: "Kiryandongo", center: [1.8456, 32.0090], boundaries: [[1.95, 31.85], [2.05, 32.15], [1.75, 32.18], [1.70, 31.90], [1.82, 31.82]]},
+    {name: "Kibaale", center: [0.8964, 31.0636], boundaries: [[1.05, 30.90], [1.12, 31.25], [0.82, 31.30], [0.70, 31.05], [0.78, 30.85], [0.95, 30.88]]},
+    {name: "Kagadi", center: [0.9386, 30.8086], boundaries: [[1.05, 30.65], [1.10, 30.95], [0.85, 31.00], [0.78, 30.75], [0.85, 30.60], [0.98, 30.62]]},
+    {name: "Kakumiro", center: [0.7800, 31.3333], boundaries: [[0.90, 31.15], [0.95, 31.50], [0.65, 31.48], [0.60, 31.20], [0.68, 31.05], [0.85, 31.10]]},
+    {name: "Kikuube", center: [1.5333, 31.3000], boundaries: [[1.65, 31.15], [1.70, 31.45], [1.40, 31.48], [1.38, 31.18], [1.50, 31.12]]},
+    {name: "Buliisa", center: [2.1172, 31.4181], boundaries: [[2.20, 31.30], [2.25, 31.50], [2.05, 31.55], [1.98, 31.40], [2.05, 31.28]]}
+  ];
+  
+  // Toro Sub-Region districts
+  const toroDistricts = [
+    {name: "Kabarole (Mbarara)", center: [-0.6072, 30.6545], boundaries: [[-0.48, 30.55], [-0.45, 30.75], [-0.75, 30.78], [-0.78, 30.58], [-0.65, 30.52]], isHQ: true},
+    {name: "Bunyangabu", center: [0.6894, 30.2056], boundaries: [[0.78, 30.10], [0.82, 30.30], [0.60, 30.32], [0.58, 30.12], [0.68, 30.08]]},
+    {name: "Kasese", center: [0.1836, 30.0833], boundaries: [[0.35, 29.95], [0.40, 30.30], [0.05, 30.28], [0.00, 29.95], [0.15, 29.88]]},
+    {name: "Bundibugyo", center: [0.7117, 30.0647], boundaries: [[0.85, 29.90], [0.90, 30.20], [0.55, 30.25], [0.52, 29.95], [0.65, 29.88]]},
+    {name: "Ntoroko", center: [1.0400, 30.4800], boundaries: [[1.15, 30.35], [1.20, 30.60], [0.90, 30.62], [0.88, 30.38], [0.98, 30.32]]},
+    {name: "Kyenjojo", center: [0.6258, 30.6481], boundaries: [[0.75, 30.50], [0.78, 30.80], [0.50, 30.82], [0.48, 30.52], [0.58, 30.45]]},
+    {name: "Kamwenge", center: [0.1864, 30.4536], boundaries: [[0.30, 30.30], [0.35, 30.58], [0.05, 30.60], [0.02, 30.35], [0.15, 30.28]]},
+    {name: "Kitagwenda", center: [0.0333, 30.2167], boundaries: [[0.10, 30.10], [0.12, 30.32], [-0.05, 30.30], [-0.05, 30.12], [0.05, 30.08]]}
+  ];
+  
+  // Ankole Sub-Region districts
+  const ankoleDistricts = [
+    {name: "Mbarara", center: [-0.6072, 30.6545], boundaries: [[-0.48, 30.55], [-0.45, 30.75], [-0.75, 30.78], [-0.78, 30.58], [-0.65, 30.52]]},
+    {name: "Isingiro", center: [-0.8389, 30.8372], boundaries: [[-0.70, 30.70], [-0.68, 31.00], [-0.98, 31.02], [-1.00, 30.72], [-0.85, 30.68]]},
+    {name: "Ibanda", center: [-0.1339, 30.4964], boundaries: [[-0.02, 30.38], [0.00, 30.60], [-0.25, 30.62], [-0.28, 30.40], [-0.15, 30.35]]},
+    {name: "Kiruhura", center: [-0.1858, 30.8394], boundaries: [[-0.05, 30.72], [-0.02, 30.95], [-0.35, 30.98], [-0.38, 30.75], [-0.20, 30.70]]},
+    {name: "Kazo", center: [-0.3500, 30.9000], boundaries: [[-0.25, 30.78], [-0.22, 31.02], [-0.48, 31.05], [-0.50, 30.82], [-0.38, 30.75]]},
+    {name: "Ntungamo", center: [-0.8806, 30.2642], boundaries: [[-0.78, 30.15], [-0.75, 30.38], [-1.00, 30.40], [-1.02, 30.18], [-0.92, 30.12]]},
+    {name: "Bushenyi", center: [-0.5858, 30.2086], boundaries: [[-0.48, 30.08], [-0.45, 30.28], [-0.72, 30.30], [-0.75, 30.10], [-0.62, 30.05]]},
+    {name: "Mitooma", center: [-0.6072, 30.0203], boundaries: [[-0.52, 29.90], [-0.50, 30.12], [-0.72, 30.14], [-0.75, 29.92], [-0.62, 29.88]]},
+    {name: "Sheema", center: [-0.5500, 30.4000], boundaries: [[-0.45, 30.28], [-0.42, 30.52], [-0.68, 30.54], [-0.70, 30.32], [-0.58, 30.26]]}
+  ];
+  
+  // Extended outreach districts
+  const outreachDistricts = [
+    {name: "Kyegegwa", center: [0.5022, 31.0414], boundaries: [[0.62, 30.90], [0.65, 31.18], [0.35, 31.20], [0.32, 30.92], [0.45, 30.88]]},
+    {name: "Mubende", center: [0.5583, 31.3950], boundaries: [[0.68, 31.25], [0.72, 31.55], [0.42, 31.58], [0.38, 31.28], [0.52, 31.22]]},
+    {name: "Sembabule", center: [-0.0772, 31.4569], boundaries: [[0.05, 30.32], [0.08, 30.58], [-0.20, 30.60], [-0.22, 30.35], [-0.10, 30.30]]},
+    {name: "Rwampara", center: [-0.7833, 30.4667], boundaries: [[-0.68, 30.35], [-0.65, 30.58], [-0.92, 30.60], [-0.95, 30.38], [-0.82, 30.32]]}
+  ];
+  
+  // Initialize map
+  const map = L.map('wuac-uganda-map', {
+    center: [0.8, 32.5],
+    zoom: 7,
+    zoomControl: true,
+    attributionControl: true,
+    minZoom: 6,
+    maxZoom: 12,
+    scrollWheelZoom: true,
+    doubleClickZoom: true
+  });
+  
+  // Add terrain-style tile layer
+  L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+    maxZoom: 17,
+    attribution: '© OpenStreetMap contributors, © OpenTopoMap'
+  }).addTo(map);
+  
+  // Helper function to create polygons
+  function createSmoothPolygon(district, regionClass, isOutreach = false) {
+    const latLngs = district.boundaries.map(coord => [coord[0], coord[1]]);
+    const polygon = L.polygon(latLngs, {
+      className: `service-area-polygon ${regionClass}`,
+      color: '#166534',
+      weight: isOutreach ? 1 : 1.5,
+      opacity: isOutreach ? 0.4 : 0.6,
+      fillColor: isOutreach ? 'rgba(34, 139, 34, 0.22)' : null,
+      fillOpacity: isOutreach ? 0.5 : 0.7,
+      smoothFactor: 1.5
+    });
+    
+    polygon.bindTooltip(`<div style="font-weight: 600;">${district.name}</div><div style="font-size: 11px; color: #6b7280; margin-top: 2px;">${isOutreach ? 'Extended Outreach' : 'Primary Service Area'}</div>`, {
+      className: 'custom-tooltip',
+      direction: 'top',
+      offset: [0, -10],
+      permanent: false,
+      sticky: true
+    });
+    
+    polygon.on('click', function(e) {
+      L.popup({className: 'wuac-popup', closeButton: true, autoPan: true, maxWidth: 280})
+      .setLatLng(district.center)
+      .setContent(`<div style="text-align: center;"><h3 style="margin: 0 0 8px 0; color: #166534; font-size: 16px; font-weight: 700;">${district.name}</h3><p style="margin: 0; color: #6b7280; font-size: 13px;">${isOutreach ? 'Extended outreach activities in this district' : 'Core service area with active programs and community engagement'}</p>${district.isHQ ? '<p style="margin: 8px 0 0 0; color: #dc2626; font-size: 12px; font-weight: 600;">⚙ Headquarters Location</p>' : ''}</div>`)
+      .openOn(map);
+    });
+    
+    return polygon;
+  }
+  
+  // Add districts to map
+  const bunyoroLayer = L.layerGroup();
+  const toroLayer = L.layerGroup();
+  const ankoleLayer = L.layerGroup();
+  const outreachLayer = L.layerGroup();
+  
+  bunyoroDistricts.forEach(d => createSmoothPolygon(d, 'bunyoro-region').addTo(bunyoroLayer));
+  toroDistricts.forEach(d => createSmoothPolygon(d, 'toro-region').addTo(toroLayer));
+  ankoleDistricts.forEach(d => createSmoothPolygon(d, 'ankole-region').addTo(ankoleLayer));
+  outreachDistricts.forEach(d => createSmoothPolygon(d, 'outreach-region', true).addTo(outreachLayer));
+  
+  bunyoroLayer.addTo(map);
+  toroLayer.addTo(map);
+  ankoleLayer.addTo(map);
+  outreachLayer.addTo(map);
+  
+  // HQ Marker
+  const mbaraCoords = [-0.6072, 30.6545];
+  const hqIcon = L.divIcon({
+    className: 'hq-marker-container',
+    html: `<div class="hq-marker-pulse"></div><div class="hq-marker-icon"></div><div class="hq-marker-label">WUAC Headquarters</div>`,
+    iconSize: [40, 50],
+    iconAnchor: [20, 48],
+    popupAnchor: [0, -50]
+  });
+  
+  const hqMarker = L.marker(mbaraCoords, {icon: hqIcon, zIndexOffset: 1000}).addTo(map);
+  hqMarker.bindPopup(`<div style="text-align: center; min-width: 220px;"><div style="width: 50px; height: 50px; background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div><h3 style="margin: 0 0 6px 0; color: #1e40af; font-size: 15px; font-weight: 700;">WUAC Headquarters</h3><p style="margin: 0; color: #374151; font-size: 14px; font-weight: 600;">Mbarara City</p><p style="margin: 8px 0 0 0; color: #6b7280; font-size: 12px; line-height: 1.5;">Ankole Sub-Region, Mid-Western Uganda<br><span style="color: #166534; font-weight: 500;">Center of Operations</span></p></div>`, {className: 'wuac-popup', closeButton: true, autoPan: true});
+  
+  setTimeout(() => hqMarker.openPopup(), 800);
+  
+  // Set bounds
+  const serviceAreaBounds = L.latLngBounds([-1.2, 29.8], [2.3, 32.5]);
+  map.fitBounds(serviceAreaBounds, {padding: [50, 50], maxZoom: 7});
+  
+  console.log('WUAC Uganda Map initialized successfully');
+})();
+    </script>
+    <script>feather.replace();</script>
+</body>
+</html>

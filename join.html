@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Us - WUAC Action for Christ Uganda Limited</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .role-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .role-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .role-card.selected {
+            border-color: #166534;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.2);
+        }
+        .role-card.selected .role-icon {
+            background: #166534;
+            color: white;
+        }
+        .form-input {
+            transition: all 0.2s ease;
+        }
+        .form-input:focus {
+            box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.15);
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #166534 0%, #15803d 100%);
+            transition: all 0.3s ease;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(22, 101, 52, 0.3);
+        }
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            transition: all 0.3s ease;
+        }
+        .whatsapp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+        .confirmation-modal {
+            animation: modalFadeIn 0.4s ease;
+        }
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .checkmark-circle {
+            animation: checkmarkScale 0.5s ease 0.2s both;
+        }
+        @keyframes checkmarkScale {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+        .floating-label {
+            transition: all 0.2s ease;
+        }
+        .form-group:focus-within .floating-label,
+        .form-group input:not(:placeholder-shown) + .floating-label,
+        .form-group textarea:not(:placeholder-shown) + .floating-label,
+        .form-group select:not(:placeholder-shown) + .floating-label {
+            transform: translateY(-24px) scale(0.85);
+            color: #166534;
+            background: white;
+            padding: 0 4px;
+        }
+    </style>
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+</head>
+<body class="bg-gray-50">
+    <wuac-navbar active="join"></wuac-navbar>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-green-800 via-green-700 to-blue-800 text-white py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium mb-6">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                Become Part of Our Mission
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Join Us</h1>
+            <p class="text-xl md:text-2xl text-green-100 max-w-3xl mx-auto leading-relaxed">
+                Be part of a mission that heals, empowers, and transforms communities across Uganda.
+            </p>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-lg text-gray-600 leading-relaxed">
+                At <strong class="text-green-800">WUAC Action for Christ Uganda Limited</strong>, we welcome individuals who are passionate about 
+                <span class="text-amber-700 font-medium">service</span>, 
+                <span class="text-amber-700 font-medium">faith</span>, 
+                <span class="text-amber-700 font-medium">community development</span>, 
+                <span class="text-amber-700 font-medium">health</span>, 
+                <span class="text-amber-700 font-medium">education</span>, and 
+                <span class="text-amber-700 font-medium">empowerment</span>. 
+                Whether you have a few hours to volunteer or seek a fulfilling career in nonprofit work, there's a place for you in our growing family.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mt-8">
+                <div class="flex items-center gap-2 text-green-700">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                    <span class="font-medium">Compassionate Service</span>
+                </div>
+                <div class="flex items-center gap-2 text-green-700">
+                    <i data-lucide="church" class="w-5 h-5"></i>
+                    <span class="font-medium">Faith-Inspired</span>
+                </div>
+                <div class="flex items-center gap-2 text-green-700">
+                    <i data-lucide="globe" class="w-5 h-5"></i>
+                    <span class="font-medium">Community-Focused</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ways to Join Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Ways to Join WUAC</h2>
+                <p class="text-gray-600">Select the opportunity that best matches your passion and availability</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="roleCards">
+                <!-- Volunteer -->
+                <div class="role-card bg-white rounded-2xl p-6 border-2 border-transparent shadow-lg" data-role="Volunteer" data-description="Join us for short-term or long-term volunteer opportunities in community outreach, events, and programs.">
+                    <div class="role-icon w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center mb-4 transition-colors">
+                        <i data-lucide="heart-handshake" class="w-7 h-7 text-green-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Volunteer</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Join us for short-term or long-term volunteer opportunities in community outreach, events, and programs.</p>
+                    <div class="mt-4 flex items-center gap-2 text-green-700 font-medium text-sm">
+                        <i data-lucide="check-circle" class="w-4 h-4 hidden check-icon"></i>
+                        <span class="select-text">Click to select</span>
+                    </div>
+                </div>
+
+                <!-- Intern / Student Attachment -->
+                <div class="role-card bg-white rounded-2xl p-6 border-2 border-transparent shadow-lg" data-role="Intern / Student Attachment" data-description="Gain practical experience in nonprofit management, community development, healthcare, or education through our structured internship programs.">
+                    <div class="role-icon w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-4 transition-colors">
+                        <i data-lucide="graduation-cap" class="w-7 h-7 text-blue-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Intern / Student Attachment</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Gain practical experience in nonprofit management, community development, healthcare, or education.</p>
+                    <div class="mt-4 flex items-center gap-2 text-green-700 font-medium text-sm">
+                        <i data-lucide="check-circle" class="w-4 h-4 hidden check-icon"></i>
+                        <span class="select-text">Click to select</span>
+                    </div>
+                </div>
+
+                <!-- Staff / Professional -->
+                <div class="role-card bg-white rounded-2xl p-6 border-2 border-transparent shadow-lg" data-role="Staff / Professional" data-description="Build a fulfilling career with WUAC. We regularly hire professionals in program management, healthcare, finance, and administration.">
+                    <div class="role-icon w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mb-4 transition-colors">
+                        <i data-lucide="briefcase" class="w-7 h-7 text-amber-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Staff / Professional</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Build a fulfilling career with WUAC in program management, healthcare, finance, and administration.</p>
+                    <div class="mt-4 flex items-center gap-2 text-green-700 font-medium text-sm">
+                        <i data-lucide="check-circle" class="w-4 h-4 hidden check-icon"></i>
+                        <span class="select-text">Click to select</span>
+                    </div>
+                </div>
+
+                <!-- Community Health Worker -->
+                <div class="role-card bg-white rounded-2xl p-6 border-2 border-transparent shadow-lg" data-role="Community Health Worker (CHW)" data-description="Serve your community by providing essential health education, screenings, and referrals to vulnerable populations.">
+                    <div class="role-icon w-14 h-14 bg-red-100 rounded-xl flex items-center justify-center mb-4 transition-colors">
+                        <i data-lucide="stethoscope" class="w-7 h-7 text-red-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Community Health Worker</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Provide essential health education, screenings, and referrals to vulnerable populations in your community.</p>
+                    <div class="mt-4 flex items-center gap-2 text-green-700 font-medium text-sm">
+                        <i data-lucide="check-circle" class="w-4 h-4 hidden check-icon"></i>
+                        <span class="select-text">Click to select</span>
+                    </div>
+                </div>
+
+                <!-- Partner / Collaborator -->
+                <div class="role-card bg-white rounded-2xl p-6 border-2 border-transparent shadow-lg" data-role="Partner / Collaborator" data-description="Organizations, churches, and businesses can partner with us to expand our impact through joint programs and resource sharing.">
+                    <div class="role-icon w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-4 transition-colors">
+                        <i data-lucide="handshake" class="w-7 h-7 text-purple-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Partner / Collaborator</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Organizations, churches, and businesses can partner with us to expand our impact through joint programs.</p>
+                    <div class="mt-4 flex items-center gap-2 text-green-700 font-medium text-sm">
+                        <i data-lucide="check-circle" class="w-4 h-4 hidden check-icon"></i>
+                        <span class="select-text">Click to select</span>
+                    </div>
+                </div>
+
+                <!-- Community Worker -->
+                <div class="role-card bg-white rounded-2xl p-6 border-2 border-transparent shadow-lg" data-role="Community Worker" data-description="Work directly with communities to implement programs, mobilize resources, and facilitate sustainable development initiatives.">
+                    <div class="role-icon w-14 h-14 bg-teal-100 rounded-xl flex items-center justify-center mb-4 transition-colors">
+                        <i data-lucide="users" class="w-7 h-7 text-teal-700"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Community Worker</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Work directly with communities to implement programs and facilitate sustainable development initiatives.</p>
+                    <div class="mt-4 flex items-center gap-2 text-green-700 font-medium text-sm">
+                        <i data-lucide="check-circle" class="w-4 h-4 hidden check-icon"></i>
+                        <span class="select-text">Click to select</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selected Role Display -->
+            <div class="mt-8 text-center hidden" id="selectedRoleDisplay">
+                <div class="inline-flex items-center gap-3 bg-green-100 text-green-800 px-6 py-3 rounded-full">
+                    <i data-lucide="check-circle" class="w-5 h-5"></i>
+                    <span class="font-medium">Selected: <span id="selectedRoleName" class="font-bold"></span></span>
+                    <button type="button" id="changeRoleBtn" class="text-green-600 hover:text-green-900 underline text-sm ml-2">Change</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Request Form Section -->
+    <section class="py-16 bg-white" id="joinFormSection">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Send Your Request</h2>
+                <p class="text-gray-600">Fill out the form below and our recruitment team will get back to you within 3-5 business days.</p>
+            </div>
+
+            <form id="joinForm" class="space-y-6">
+                <!-- Hidden role field -->
+                <input type="hidden" id="selectedRole" name="role" required>
+
+                <!-- Full Name -->
+                <div class="form-group relative">
+                    <input type="text" id="fullName" name="fullName" placeholder=" " required
+                        class="form-input w-full px-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-green-600 bg-white text-gray-900">
+                    <label for="fullName" class="floating-label absolute left-4 top-4 text-gray-500 pointer-events-none bg-white px-1">
+                        Full Name *
+                    </label>
+                </div>
+
+                <!-- Email & Phone Row -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="form-group relative">
+                        <input type="email" id="email" name="email" placeholder=" " required
+                            class="form-input w-full px-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-green-600 bg-white text-gray-900">
+                        <label for="email" class="floating-label absolute left-4 top-4 text-gray-500 pointer-events-none bg-white px-1">
+                            Email Address *
+                        </label>
+                    </div>
+                    <div class="form-group relative">
+                        <input type="tel" id="phone" name="phone" placeholder=" " required
+                            class="form-input w-full px-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-green-600 bg-white text-gray-900">
+                        <label for="phone" class="floating-label absolute left-4 top-4 text-gray-500 pointer-events-none bg-white px-1">
+                            Phone Number (WhatsApp) *
+                        </label>
+                        <p class="text-xs text-gray-500 mt-1 ml-1">Include country code, e.g., +256 700 000000</p>
+                    </div>
+                </div>
+
+                <!-- Location -->
+                <div class="form-group relative">
+                    <input type="text" id="location" name="location" placeholder=" " required
+                        class="form-input w-full px-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-green-600 bg-white text-gray-900">
+                    <label for="location" class="floating-label absolute left-4 top-4 text-gray-500 pointer-events-none bg-white px-1">
+                        Location (District / City) *
+                    </label>
+                </div>
+
+                <!-- Area of Interest -->
+                <div class="form-group relative">
+                    <select id="areaOfInterest" name="areaOfInterest" required
+                        class="form-input w-full px-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-green-600 bg-white text-gray-900 appearance-none cursor-pointer">
+                        <option value="" disabled selected>Select your area of interest</option>
+                        <option value="Community Development">Community Development</option>
+                        <option value="Healthcare & Nutrition">Healthcare & Nutrition</option>
+                        <option value="Education & Literacy">Education & Literacy</option>
+                        <option value="Youth Empowerment">Youth Empowerment</option>
+                        <option value="Women's Empowerment">Women's Empowerment</option>
+                        <option value="Agriculture & Food Security">Agriculture & Food Security</option>
+                        <option value="Water, Sanitation & Hygiene (WASH)">Water, Sanitation & Hygiene (WASH)</option>
+                        <option value="Environmental Conservation">Environmental Conservation</option>
+                        <option value="Administration & Finance">Administration & Finance</option>
+                        <option value="Communications & Marketing">Communications & Marketing</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <label for="areaOfInterest" class="floating-label absolute left-4 top-4 text-gray-500 pointer-events-none bg-white px-1">
+                        Area of Interest *
+                    </label>
+                    <div class="absolute right-4 top-4 pointer-events-none">
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <!-- Reason for Joining -->
+                <div class="form-group relative">
+                    <textarea id="reason" name="reason" rows="4" placeholder=" " required
+                        class="form-input w-full px-4 py-4 border border-gray-300 rounded-xl focus:outline-none focus:border-green-600 bg-white text-gray-900 resize-none"></textarea>
+                    <label for="reason" class="floating-label absolute left-4 top-4 text-gray-500 pointer-events-none bg-white px-1">
+                        Why do you want to join WUAC? *
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitBtn" class="submit-btn w-full text-white font-semibold py-4 rounded-xl flex items-center justify-center gap-3 text-lg">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                    Send Request to Join
+                </button>
+
+                <!-- WhatsApp Alternative -->
+                <div class="text-center pt-4">
+                    <p class="text-gray-500 text-sm mb-4">Prefer to chat directly?</p>
+                    <a href="#" id="whatsappBtn" target="_blank" class="whatsapp-btn inline-flex items-center gap-3 text-white font-semibold px-8 py-3 rounded-full">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        Chat on WhatsApp
+                    </a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact Information Section -->
+    <section class="py-16 bg-gradient-to-br from-gray-900 to-blue-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Contact Our Recruitment Team</h2>
+                <p class="text-gray-300">Reach out to us through any of the channels below</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Email -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/15 transition">
+                    <div class="w-14 h-14 bg-amber-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="mail" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Email Us</h3>
+                    <a href="mailto:atujonah3@gmail.com" class="text-amber-400 hover:text-amber-300 transition break-all">
+                        atujonah3@gmail.com
+                    </a>
+                    <p class="text-gray-400 text-sm mt-2">For formal applications & inquiries</p>
+                </div>
+
+                <!-- Phone -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/15 transition">
+                    <div class="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="phone" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Call Us</h3>
+                    <a href="tel:+256772123456" class="text-blue-400 hover:text-blue-300 transition">
+                        +256 772 123 456
+                    </a>
+                    <p class="text-gray-400 text-sm mt-2">Mon-Fri, 8:00 AM - 5:00 PM</p>
+                </div>
+
+                <!-- WhatsApp -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/15 transition">
+                    <div class="w-14 h-14 bg-green-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="message-circle" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">WhatsApp</h3>
+                    <a href="https://wa.me/256782638161?text=Hello%2C%20I%20am%20interested%20in%20joining%20WUAC." target="_blank" class="text-green-400 hover:text-green-300 transition">
+                        +256 782 638 161
+                    </a>
+                    <p class="text-gray-400 text-sm mt-2">Quick responses for inquiries</p>
+                </div>
+
+                <!-- Location -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/15 transition">
+                    <div class="w-14 h-14 bg-red-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="map-pin" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-2">Visit Us</h3>
+                    <p class="text-gray-300">
+                        Mbarara City<br>
+                        Mbarara District<br>
+                        South-Western Uganda
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quick WhatsApp CTA -->
+            <div class="mt-12 text-center">
+                <a href="https://wa.me/256772123456?text=Hello%2C%20I%20am%20interested%20in%20joining%20WUAC.%20Please%20send%20me%20more%20information." target="_blank" 
+                    class="whatsapp-btn inline-flex items-center gap-3 text-white font-semibold px-10 py-4 rounded-full text-lg">
+                    <i data-lucide="message-circle" class="w-6 h-6"></i>
+                    Start WhatsApp Chat Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <wuac-footer></wuac-footer>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="confirmation-modal bg-white rounded-3xl p-8 md:p-12 max-w-md w-full text-center">
+            <div class="checkmark-circle w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="check" class="w-10 h-10 text-green-600"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">Thank You!</h3>
+            <p class="text-gray-600 leading-relaxed mb-6">
+                Thank you for your interest in joining WUAC. Our team will review your request and contact you soon.
+            </p>
+            <div class="bg-amber-50 rounded-xl p-4 mb-6">
+                <p class="text-sm text-amber-800">
+                    <i data-lucide="info" class="w-4 h-4 inline mr-1"></i>
+                    A confirmation has been sent to your email.
+                </p>
+            </div>
+            <button type="button" id="closeModalBtn" class="bg-green-700 hover:bg-green-800 text-white font-semibold px-8 py-3 rounded-xl transition w-full">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Role selection
+        const roleCards = document.querySelectorAll('.role-card');
+        const selectedRoleInput = document.getElementById('selectedRole');
+        const selectedRoleDisplay = document.getElementById('selectedRoleDisplay');
+        const selectedRoleName = document.getElementById('selectedRoleName');
+        const changeRoleBtn = document.getElementById('changeRoleBtn');
+        let selectedRoleData = null;
+
+        roleCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Remove selection from all cards
+                roleCards.forEach(c => {
+                    c.classList.remove('selected');
+                    c.querySelector('.check-icon').classList.add('hidden');
+                    c.querySelector('.select-text').textContent = 'Click to select';
+                });
+
+                // Add selection to clicked card
+                card.classList.add('selected');
+                card.querySelector('.check-icon').classList.remove('hidden');
+                card.querySelector('.select-text').textContent = 'Selected';
+
+                // Update form data
+                selectedRoleData = {
+                    role: card.dataset.role,
+                    description: card.dataset.description
+                };
+                selectedRoleInput.value = card.dataset.role;
+
+                // Show selected role display
+                selectedRoleName.textContent = card.dataset.role;
+                selectedRoleDisplay.classList.remove('hidden');
+
+                // Smooth scroll to form
+                document.getElementById('joinFormSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                // Update WhatsApp link
+                updateWhatsAppLink();
+            });
+        });
+
+        // Change role button
+        changeRoleBtn.addEventListener('click', () => {
+            document.getElementById('roleCards').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Update WhatsApp link with form data
+        function updateWhatsAppLink() {
+            const fullName = document.getElementById('fullName').value.trim();
+            const role = selectedRoleInput.value;
+            const phone = '256782638161'; // Recruitment officer WhatsApp (updated)
+            
+            let message = 'Hello, I am interested in joining WUAC.';
+            if (fullName) {
+                message += ` My name is ${fullName}.`;
+            }
+            if (role) {
+                message += ` I would like to serve as a ${role}.`;
+            }
+            
+            const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            document.getElementById('whatsappBtn').href = whatsappUrl;
+        }
+
+        // Update WhatsApp link on input changes
+        document.getElementById('fullName').addEventListener('input', updateWhatsAppLink);
+
+        // Form submission
+        const joinForm = document.getElementById('joinForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const confirmationModal = document.getElementById('confirmationModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        joinForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Validate role selection
+            if (!selectedRoleInput.value) {
+                alert('Please select a role from the "Ways to Join WUAC" section above.');
+                document.getElementById('roleCards').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            // Collect form data
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                location: document.getElementById('location').value,
+                role: selectedRoleInput.value,
+                areaOfInterest: document.getElementById('areaOfInterest').value,
+                reason: document.getElementById('reason').value
+            };
+
+            // Build email content
+            const emailSubject = 'Request to Join WUAC';
+            const emailBody = `
+Dear WUAC Recruitment Team,
+
+I am writing to express my interest in joining WUAC Action for Christ Uganda Limited.
+
+PERSONAL INFORMATION:
+-------------------
+Name: ${formData.fullName}
+Email: ${formData.email}
+Phone: ${formData.phone}
+Location: ${formData.location}
+
+APPLICATION DETAILS:
+------------------
+Role Applied For: ${formData.role}
+Area of Interest: ${formData.areaOfInterest}
+
+MESSAGE:
+--------
+${formData.reason}
+
+I look forward to hearing from you and contributing to WUAC's mission of transforming communities across Uganda.
+
+Best regards,
+${formData.fullName}
+            `.trim();
+
+            // Create mailto link
+            const mailtoLink = `mailto:atujonah3@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+
+            // Open email client
+            window.location.href = mailtoLink;
+
+            // Show confirmation modal
+            confirmationModal.classList.remove('hidden');
+
+            // Reset form after delay
+            setTimeout(() => {
+                joinForm.reset();
+                roleCards.forEach(c => {
+                    c.classList.remove('selected');
+                    c.querySelector('.check-icon').classList.add('hidden');
+                    c.querySelector('.select-text').textContent = 'Click to select';
+                });
+                selectedRoleDisplay.classList.add('hidden');
+                selectedRoleInput.value = '';
+                selectedRoleData = null;
+            }, 500);
+        });
+
+        // Close modal
+        closeModalBtn.addEventListener('click', () => {
+            confirmationModal.classList.add('hidden');
+        });
+
+        // Close modal on outside click
+        confirmationModal.addEventListener('click', (e) => {
+            if (e.target === confirmationModal) {
+                confirmationModal.classList.add('hidden');
+            }
+        });
+
+        // Initialize WhatsApp link
+        updateWhatsAppLink();
+    </script>
+    <script src="script.js"></script>
+    <script>feather.replace();</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Programs | WUAC Action for Christ Uganda</title>
+    <meta name="description" content="Discover WUAC's programs in health, education, economic empowerment, and spiritual development serving Mid-Western Uganda.">
+    <link rel="icon" type="image/png" href="WUAC logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#059669',
+                        accent: '#f59e0b',
+                        warm: '#fff7ed',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="font-sans text-slate-700 bg-white">
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    
+    <wuac-navbar active="programs"></wuac-navbar>
+
+    <!-- Hero -->
+    <section class="relative h-[40vh] flex items-center justify-center bg-secondary">
+        <div class="absolute inset-0 opacity-20">
+            <img src="WUAC 2.jpeg" alt="Community Work" class="w-full h-full object-cover">
+        </div>
+        <div class="relative z-10 container mx-auto px-6 text-center text-white">
+            <h1 class="text-5xl font-bold mb-4">Our Programs</h1>
+            <p class="text-xl text-emerald-100 max-w-2xl mx-auto">Holistic interventions addressing the root causes of poverty and illness</p>
+            <div class="flex flex-wrap gap-4 mt-8 justify-center">
+                <a href="donations.html" class="inline-flex items-center gap-2 bg-accent hover:bg-amber-400 text-primary font-bold px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+                    <span>Support Our Mission</span>
+                    <i data-feather="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="contact.html" class="inline-flex items-center gap-2 bg-accent/80 hover:bg-accent text-primary px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg font-bold">
+                    <span>Get In Touch</span>
+                    <i data-feather="mail" class="w-5 h-5"></i>
+                </a>
+                <a href="join.html" class="inline-flex items-center gap-2 bg-white text-secondary px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg font-bold hover:bg-gray-100">
+                    <span>Join Us</span>
+                    <i data-feather="user-plus" class="w-5 h-5"></i>
+                </a>
+                <a href="gallery.html" class="inline-flex items-center gap-2 bg-purple-500/80 hover:bg-purple-600 text-white px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+                    <span>View Gallery</span>
+                    <i data-feather="image" class="w-5 h-5"></i>
+                </a>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Grid -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Health Program -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-slate-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="WUAC 1.jpeg" alt="Health Program" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-secondary text-white px-4 py-1 rounded-full text-sm font-bold">Core Program</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center">
+                                <i data-feather="heart-pulse" class="w-6 h-6 text-secondary"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800">Health & Medical Outreach</h3>
+                        </div>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Bringing quality healthcare to remote communities through mobile clinics, maternal health programs, and disease prevention initiatives. Our Total Health and Hope Initiative is the cornerstone of this program.
+                        </p>
+                        <ul class="space-y-2 mb-6 text-slate-600">
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-secondary"></i> Mobile Medical Clinics</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-secondary"></i> Maternal & Child Health</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-secondary"></i> HIV/AIDS Care & Support</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-secondary"></i> Health Education</li>
+                        </ul>
+                        <a href="projects.html" class="inline-flex items-center text-secondary font-bold hover:text-primary transition-colors">
+                            View Health Projects <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Education Program -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-slate-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="WUAC 2.jpeg" alt="Education Program" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-primary text-white px-4 py-1 rounded-full text-sm font-bold">Growing Impact</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                <i data-feather="book" class="w-6 h-6 text-primary"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800">Education & Literacy</h3>
+                        </div>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Breaking the cycle of poverty through education. We provide scholarships, school infrastructure support, and adult literacy programs to ensure every child and adult has access to learning opportunities.
+                        </p>
+                        <ul class="space-y-2 mb-6 text-slate-600">
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-primary"></i> Scholarships for Vulnerable Children</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-primary"></i> School Construction & Renovation</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-primary"></i> Adult Literacy Classes</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-primary"></i> Teacher Training</li>
+                        </ul>
+                        <a href="impact.html" class="inline-flex items-center text-primary font-bold hover:text-secondary transition-colors">
+                            See Education Impact <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Economic Empowerment -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-slate-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="WUAC 3.jpeg" alt="Economic Empowerment" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
+                                <i data-feather="trending-up" class="w-6 h-6 text-accent"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800">Economic Empowerment</h3>
+                        </div>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Building sustainable livelihoods through vocational training, microfinance, and agricultural support. We help families move from subsistence to security through skills and seed capital.
+                        </p>
+                        <ul class="space-y-2 mb-6 text-slate-600">
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-accent"></i> Vocational Skills Training</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-accent"></i> Microfinance & Savings Groups</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-accent"></i> Agricultural Extension Services</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-accent"></i> Business Mentorship</li>
+                        </ul>
+                        <a href="impact.html" class="inline-flex items-center text-accent font-bold hover:text-primary transition-colors">
+                            Success Stories <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Spiritual Development -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-slate-100">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="WUAC 1.jpeg" alt="Spiritual Development" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 bg-purple-500/10 rounded-lg flex items-center justify-center">
+                                <i data-feather="sun" class="w-6 h-6 text-purple-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-slate-800">Spiritual Development</h3>
+                        </div>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Nurturing faith and leadership through discipleship programs, youth camps, and church partnerships. We believe spiritual transformation is the foundation of sustainable community change.
+                        </p>
+                        <ul class="space-y-2 mb-6 text-slate-600">
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-purple-600"></i> Discipleship Training</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-purple-600"></i> Youth Leadership Camps</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-purple-600"></i> Church Partnerships</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-purple-600"></i> Counselling & Mentorship</li>
+                        </ul>
+                        <a href="about.html" class="inline-flex items-center text-purple-600 font-bold hover:text-primary transition-colors">
+                            Our Faith Approach <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Impact Stats -->
+    <section class="py-16 bg-warm">
+        <div class="container mx-auto px-6">
+            <div class="bg-white rounded-2xl p-8 md:p-12 shadow-sm">
+                <div class="grid md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-4xl font-bold text-primary mb-2 counter" data-target="12500">0</div>
+                        <div class="text-slate-600">Students Supported</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-secondary mb-2 counter" data-target="8500">0</div>
+                        <div class="text-slate-600">Medical Patients</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-accent mb-2 counter" data-target="3200">0</div>
+                        <div class="text-slate-600">Families Empowered</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-purple-600 mb-2 counter" data-target="150">0</div>
+                        <div class="text-slate-600">Church Partnerships</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <wuac-footer></wuac-footer>
+
+    <script src="script.js"></script>
+    <script>feather.replace();</script>
+</body>
+</html>

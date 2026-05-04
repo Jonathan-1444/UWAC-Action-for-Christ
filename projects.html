@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | WUAC Action for Christ Uganda</title>
+    <meta name="description" content="Explore WUAC's development projects including the Total Health and Hope Initiative serving rural Uganda.">
+    <link rel="icon" type="image/png" href="WUAC logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#059669',
+                        accent: '#f59e0b',
+                        warm: '#fff7ed',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="font-sans text-slate-700 bg-white">
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    
+    <wuac-navbar active="projects"></wuac-navbar>
+
+    <!-- Featured Project: Total Health -->
+    <section class="relative bg-slate-900 text-white">
+        <div class="absolute inset-0 opacity-40">
+            <img src="WUAC 1.jpeg" alt="Total Health Initiative" class="w-full h-full object-cover">
+        </div>
+        <div class="relative z-10 container mx-auto px-6 py-24">
+            <div class="max-w-4xl">
+                <div class="inline-flex items-center gap-2 bg-accent/20 backdrop-blur-sm px-4 py-2 rounded-full mb-6 border border-accent/30">
+                    <i data-feather="star" class="w-4 h-4 text-accent"></i>
+                    <span class="text-sm font-medium uppercase tracking-wide">Flagship Initiative</span>
+                </div>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">Total Health and Hope Initiative</h1>
+                <p class="text-xl text-slate-200 mb-8 leading-relaxed max-w-3xl">
+                    A comprehensive healthcare program bringing mobile clinics, maternal care, and health education to 30+ remote villages in Mid-Western Uganda, serving over 15,000 patients annually.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="donations.html" class="bg-accent hover:bg-amber-400 text-primary font-bold px-8 py-4 rounded-lg transition-all inline-flex items-center gap-2">
+                        <i data-feather="heart" class="w-5 h-5"></i>
+                        Support This Project
+                    </a>
+                    <button onclick="document.getElementById('project-details').scrollIntoView({behavior: 'smooth'})" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-8 py-4 rounded-lg transition-all inline-flex items-center gap-2">
+                        <i data-feather="info" class="w-5 h-5"></i>
+                        Learn More
+                    </button>
+                    <a href="join.html" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white px-8 py-4 rounded-lg transition-all font-bold">
+                        <span>Join Us</span>
+                        <i data-feather="user-plus" class="w-5 h-5"></i>
+                    </a>
+                    <a href="contact.html" class="inline-flex items-center gap-2 bg-accent/80 hover:bg-accent text-primary px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg font-bold">
+                        <span>Get In Touch</span>
+                        <i data-feather="mail" class="w-5 h-5"></i>
+                    </a>
+                    <a href="gallery.html" class="inline-flex items-center gap-2 bg-purple-500/80 hover:bg-purple-600 text-white px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+                        <span>View Gallery</span>
+                        <i data-feather="image" class="w-5 h-5"></i>
+                    </a>
+                    <a href="index.html" class="inline-flex items-center gap-2 bg-slate-600 hover:bg-slate-700 text-white px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+                        <span>Back to Home</span>
+                        <i data-feather="home" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Details -->
+    <section id="project-details" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-3 gap-12">
+                <!-- Main Content -->
+                <div class="lg:col-span-2">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-6">Comprehensive Healthcare for All</h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed text-lg">
+                        The Total Health and Hope Initiative addresses the critical healthcare gaps in rural Uganda where the nearest health center may be 20+ kilometers away. Through our fleet of mobile clinics and dedicated medical staff, we bring essential services directly to village centers.
+                    </p>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        Beyond treating illness, we focus on prevention and education. Our community health workers conduct door-to-door visits, teaching families about nutrition, hygiene, and disease prevention. We specifically prioritize maternal health, recognizing that preventable complications during pregnancy and childbirth claim too many lives in our region.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-12">
+                        <div class="bg-warm p-6 rounded-xl border border-orange-100">
+                            <i data-feather="truck" class="w-8 h-8 text-secondary mb-3"></i>
+                            <h4 class="font-bold text-slate-800 mb-2">Mobile Clinics</h4>
+                            <p class="text-sm text-slate-600">Two fully equipped medical vehicles serving remote areas weekly</p>
+                        </div>
+                        <div class="bg-warm p-6 rounded-xl border border-orange-100">
+                            <i data-feather="users" class="w-8 h-8 text-secondary mb-3"></i>
+                            <h4 class="font-bold text-slate-800 mb-2">Community Health Workers</h4>
+                            <p class="text-sm text-slate-600">45 trained local volunteers providing ongoing support</p>
+                        </div>
+                        <div class="bg-warm p-6 rounded-xl border border-orange-100">
+                            <i data-feather="baby" class="w-8 h-8 text-secondary mb-3"></i>
+                            <h4 class="font-bold text-slate-800 mb-2">Maternal Care</h4>
+                            <p class="text-sm text-slate-600">Antenatal care, safe delivery support, and postnatal monitoring</p>
+                        </div>
+                        <div class="bg-warm p-6 rounded-xl border border-orange-100">
+                            <i data-feather="shield" class="w-8 h-8 text-secondary mb-3"></i>
+                            <h4 class="font-bold text-slate-800 mb-2">Disease Prevention</h4>
+                            <p class="text-sm text-slate-600">Malaria net distribution, immunizations, and HIV testing</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Project Impact</h3>
+                    <div class="bg-slate-50 p-6 rounded-xl mb-8">
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium text-slate-700">Patients Treated (Annual Goal: 20,000)</span>
+                                    <span class="text-sm font-medium text-secondary">75%</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-2.5">
+                                    <div class="bg-secondary h-2.5 rounded-full" style="width: 75%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium text-slate-700">Safe Deliveries Assisted</span>
+                                    <span class="text-sm font-medium text-primary">1,240</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-2.5">
+                                    <div class="bg-primary h-2.5 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-sm font-medium text-slate-700">Malaria Nets Distributed</span>
+                                    <span class="text-sm font-medium text-accent">8,500</span>
+                                </div>
+                                <div class="w-full bg-slate-200 rounded-full h-2.5">
+                                    <div class="bg-accent h-2.5 rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 border border-slate-100 sticky top-24">
+                        <h3 class="text-xl font-bold text-slate-800 mb-6">Project Details</h3>
+                        <div class="space-y-4 mb-8">
+                            <div class="flex justify-between py-3 border-b border-slate-100">
+                                <span class="text-slate-600">Started</span>
+                                <span class="font-semibold text-slate-800">2015</span>
+                            </div>
+                            <div class="flex justify-between py-3 border-b border-slate-100">
+                                <span class="text-slate-600">Budget</span>
+                                <span class="font-semibold text-slate-800">$150,000/year</span>
+                            </div>
+                            <div class="flex justify-between py-3 border-b border-slate-100">
+                                <span class="text-slate-600">Coverage</span>
+                                <span class="font-semibold text-slate-800">30 Villages</span>
+                            </div>
+                            <div class="flex justify-between py-3 border-b border-slate-100">
+                                <span class="text-slate-600">Staff</span>
+                                <span class="font-semibold text-slate-800">12 Medical + 45 Volunteers</span>
+                            </div>
+                            <div class="flex justify-between py-3">
+                                <span class="text-slate-600">Status</span>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                    Active
+                                </span>
+                            </div>
+                        </div>
+                        <a href="donations.html" class="block w-full bg-secondary hover:bg-emerald-700 text-white text-center font-bold py-3 rounded-lg transition-colors mb-3">
+                            Donate to Health
+                        </a>
+                        <a href="contact.html" class="block w-full bg-white border-2 border-slate-200 hover:border-primary text-slate-700 text-center font-bold py-3 rounded-lg transition-colors">
+                            Become a Partner
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="py-20 bg-warm">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-slate-800 mb-12 text-center">Project Gallery</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="relative group overflow-hidden rounded-xl aspect-video">
+                    <img src="WUAC 1.jpeg" alt="Clinic" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-medium">Mobile Clinic in Action</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-xl aspect-video">
+                    <img src="WUAC 2.jpeg" alt="Community" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-medium">Community Health Education</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-xl aspect-video">
+                    <img src="WUAC 3.jpeg" alt="Mother and child" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                        <span class="text-white font-medium">Maternal Care Program</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Other Projects -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-slate-800 mb-12 text-center">Other Active Projects</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden border border-slate-100 hover:shadow-lg transition-shadow">
+                    <img src="WUAC 3.jpeg" alt="Water Project" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Clean Water Initiative</h3>
+                        <p class="text-slate-600 text-sm mb-4">Building boreholes and water systems for 15 communities suffering from water scarcity.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-secondary font-semibold">60% Complete</span>
+                            <a href="#" class="text-primary hover:text-secondary font-medium text-sm">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md overflow-hidden border border-slate-100 hover:shadow-lg transition-shadow">
+                    <img src="WUAC 2.jpeg" alt="Youth Skills" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Youth Skills Hub</h3>
+                        <p class="text-slate-600 text-sm mb-4">Vocational training center providing carpentry, tailoring, and ICT skills to 200 youth annually.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-secondary font-semibold">85% Complete</span>
+                            <a href="#" class="text-primary hover:text-secondary font-medium text-sm">Read More →</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md overflow-hidden border border-slate-100 hover:shadow-lg transition-shadow">
+                    <img src="WUAC 1.jpeg" alt="Agriculture" class="w-full h-48 object-cover">
+                    <div class="
+</body>
+</html>

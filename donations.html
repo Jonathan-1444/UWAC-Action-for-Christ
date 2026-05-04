@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Our Mission - WUAC Action for Christ Uganda</title>
+    <meta name="description" content="Support WUAC Action for Christ Uganda Limited. Your generosity helps heal, empower, and transform vulnerable communities in Mid-Western Uganda.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        secondary: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        accent: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Navigation -->
+    <wuac-navbar></wuac-navbar>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-primary-900 via-primary-700 to-secondary-700 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="WUAC 2.jpeg" alt="Community support" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-primary-900/80 to-transparent"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6 border border-white/20">
+                    <i data-feather="heart" class="w-4 h-4 text-accent-400"></i>
+                    <span class="text-sm font-medium tracking-wide uppercase">Non-Profit Organization</span>
+                </div>
+                <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                    Support Our Mission
+                </h1>
+                <p class="text-xl md:text-2xl text-blue-100 mb-8 font-light leading-relaxed">
+                    Your generosity helps heal, empower, and transform vulnerable communities in Mid-Western Uganda.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#donate" class="inline-flex items-center justify-center px-8 py-4 bg-accent-500 hover:bg-accent-400 text-primary-900 font-semibold rounded-lg transition-all transform hover:scale-105 shadow-lg hover:shadow-xl">
+                        <i data-feather="gift" class="w-5 h-5 mr-2"></i>
+                        Donate Now
+                    </a>
+                    <a href="#impact" class="inline-flex items-center justify-center px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold rounded-lg border border-white/30 transition-all">
+                        <i data-feather="info" class="w-5 h-5 mr-2"></i>
+                        See Your Impact
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative Wave -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg class="w-full h-16 md:h-24 text-slate-50 fill-current" viewBox="0 0 1440 100" preserveAspectRatio="none">
+                <path d="M0,50 C360,100 1080,0 1440,50 L1440,100 L0,100 Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Quick Navigation Buttons -->
+    <section class="py-12 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap gap-4 justify-center">
+                <a href="projects.html" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-slate-800 border-2 border-slate-300 px-8 py-4 rounded-lg transition-all">
+                    <span>View Our Projects</span>
+                    <i data-feather="play-circle" class="w-5 h-5"></i>
+                </a>
+                <a href="programs.html" class="inline-flex items-center gap-2 bg-secondary/80 hover:bg-secondary text-white px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+                    <span>Explore Programs</span>
+                    <i data-feather="briefcase" class="w-5 h-5"></i>
+                </a>
+                <a href="join.html" class="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg font-bold">
+                    <span>Join Us</span>
+                    <i data-feather="user-plus" class="w-5 h-5"></i>
+                </a>
+                <a href="contact.html" class="inline-flex items-center gap-2 bg-accent/80 hover:bg-accent text-primary-900 px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg font-bold">
+                    <span>Get In Touch</span>
+                    <i data-feather="mail" class="w-5 h-5"></i>
+                </a>
+                <a href="index.html" class="inline-flex items-center gap-2 bg-slate-600 hover:bg-slate-700 text-white px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+                    <span>Back to Home</span>
+                    <i data-feather="home" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+
+    <!-- Impact Section -->
+    <section id="impact" class="py-16 lg:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-primary-900 mb-4">Every Gift Creates Ripples of Hope</h2>
+                <p class="text-lg text-slate-600">Discover how your contribution transforms lives in our communities</p>
+            </div>
+            <impact-showcase></impact-showcase>
+        </div>
+    </section>
+
+    <!-- Main Donation Section -->
+    <section id="donate" class="py-16 lg:py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                
+                <!-- Left Column: Form -->
+                <div class="order-2 lg:order-1">
+                    <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+                        <div class="bg-gradient-to-r from-primary-600 to-secondary-600 px-8 py-6 text-white">
+                            <h2 class="font-serif text-2xl font-bold mb-2">Make Your Donation</h2>
+                            <p class="text-blue-100 text-sm">Secure, encrypted, and tax-deductible</p>
+                        </div>
+                        
+                        <div class="p-8">
+                            <wuac-donation-form></wuac-donation-form>
+                        </div>
+                        
+                        <!-- Security Badges -->
+                        <div class="px-8 pb-8 pt-4 border-t border-slate-100">
+                            <div class="flex flex-wrap items-center justify-center gap-6 text-slate-400">
+                                <div class="flex items-center gap-2 text-xs">
+                                    <i data-feather="shield" class="w-4 h-4 text-secondary-600"></i>
+                                    <span>256-bit SSL Secure</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-xs">
+                                    <i data-feather="lock" class="w-4 h-4 text-secondary-600"></i>
+                                    <span>PCI DSS Compliant</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-xs">
+                                    <i data-feather="check-circle" class="w-4 h-4 text-secondary-600"></i>
+                                    <span>Verified Non-Profit</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Info & Bank Details -->
+                <div class="order-1 lg:order-2 space-y-8">
+                    <!-- Trust Indicators -->
+                    <div class="bg-blue-50 rounded-xl p-6 border-l-4 border-primary-600">
+                        <h3 class="font-serif text-xl font-bold text-primary-900 mb-3 flex items-center gap-2">
+                            <i data-feather="award" class="w-5 h-5 text-accent-500"></i>
+                            Why Support WUAC?
+                        </h3>
+                        <ul class="space-y-3 text-slate-700">
+                            <li class="flex items-start gap-3">
+                                <i data-feather="check" class="w-5 h-5 text-secondary-600 mt-0.5 flex-shrink-0"></i>
+                                <span>Direct impact on vulnerable families in Mid-Western Uganda</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-feather="check" class="w-5 h-5 text-secondary-600 mt-0.5 flex-shrink-0"></i>
+                                <span>Transparent financial reporting and accountability</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-feather="check" class="w-5 h-5 text-secondary-600 mt-0.5 flex-shrink-0"></i>
+                                <span>Faith-based holistic approach to community development</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Bank Transfer Details -->
+                    <div class="bg-slate-50 rounded-xl p-6 border border-slate-200">
+                        <h3 class="font-serif text-xl font-bold text-primary-900 mb-4 flex items-center gap-2">
+                            <i data-feather="briefcase" class="w-5 h-5 text-secondary-600"></i>
+                            Bank Transfer Details
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-4">For direct bank transfers (local & international):</p>
+                        
+                        <div class="space-y-3 bg-white rounded-lg p-4 border border-slate-200 font-mono text-sm">
+                            <div class="flex justify-between border-b border-slate-100 pb-2">
+                                <span class="text-slate-500">Organization:</span>
+                                <span class="font-semibold text-primary-900 text-right">WUAC Action for Christ Uganda Limited</span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-100 pb-2">
+                                <span class="text-slate-500">Bank Name:</span>
+                                <span class="font-semibold text-slate-900">Stanbic Bank Uganda</span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-100 pb-2">
+                                <span class="text-slate-500">Account Name:</span>
+                                <span class="font-semibold text-slate-900">WUAC Action for Christ</span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-100 pb-2">
+                                <span class="text-slate-500">Account Number:</span>
+                                <span class="font-semibold text-slate-900 select-all">9030005678123</span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-100 pb-2">
+                                <span class="text-slate-500">SWIFT Code:</span>
+                                <span class="font-semibold text-slate-900 select-all">SBICUGKX</span>
+                            </div>
+                            <div class="flex justify-between border-b border-slate-100 pb-2">
+                                <span class="text-slate-500">Branch:</span>
+                                <span class="font-semibold text-slate-900">Mbarara Main</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-500">Currency:</span>
+                                <span class="font-semibold text-slate-900">UGX / USD</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 flex items-start gap-2 text-xs text-slate-500">
+                            <i data-feather="alert-circle" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>
+                            <p>Please include your name in the transfer reference so we can acknowledge your gift.</p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="bg-gradient-to-br from-secondary-50 to-blue-50 rounded-xl p-6">
+                        <h3 class="font-serif text-lg font-bold text-primary-900 mb-3">Questions?</h3>
+                        <p class="text-slate-600 text-sm mb-4">Our donor support team is here to help.</p>
+                        <div class="space-y-2 text-sm">
+                            <a href="mailto:atujonah3@gmail.com" class="flex items-center gap-2 text-primary-700 hover:text-primary-900 transition-colors">
+                                <i data-feather="mail" class="w-4 h-4"></i>
+                                atujonah3@gmail.com
+                            </a>
+                            <a href="tel:+256772123456" class="flex items-center gap-2 text-primary-700 hover:text-primary-900 transition-colors">
+                                <i data-feather="phone" class="w-4 h-4"></i>
+                                +256 772 123 456
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
+
+    <!-- Footer -->
+    <wuac-footer></wuac-footer>
+
+    <!-- Scripts -->
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="components/donation-form.js"></script>
+    <script src="components/impact-showcase.js"></script>
+    <script src="script.js"></script>
+    <script>feather.replace();</script>
+</body>
+</html>
