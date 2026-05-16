@@ -202,11 +202,6 @@ class WuacFooter extends HTMLElement {
                             <p class="footer-description">
                                 Bringing hope, health, and transformation to Mid-Western Uganda through Christ-centered community development since 2008.
                             </p>
-                            <div class="social-links">
-                                <a href="https://facebook.com" class="social-link" target="_blank" rel="noopener noreferrer">
-                                    <i data-feather="facebook" class="w-4 h-4"></i>
-                                </a>
-                            </div>
                         </div>
 
                         <!-- Quick Links -->
@@ -217,7 +212,6 @@ class WuacFooter extends HTMLElement {
                                 <li><a href="about.html" class="footer-link">About Us</a></li>
                                 <li><a href="programs.html" class="footer-link">Our Programs</a></li>
                                 <li><a href="projects.html" class="footer-link">Projects</a></li>
-                                <li><a href="gallery.html" class="footer-link">Gallery</a></li>
                                 <li><a href="join.html" class="footer-link">Join Us</a></li>
                                 <li><a href="donations.html" class="footer-link">Donate</a></li>
                             </ul>
@@ -232,7 +226,7 @@ class WuacFooter extends HTMLElement {
                             </div>
                             <div class="contact-item">
                                 <span class="contact-icon"><i data-feather="phone" class="w-4 h-4"></i></span>
-                                <span>+256 772 123 456</span>
+                                <span><a href="tel:+256773017946" style="color: #bfdbfe; text-decoration: none;">0773017946</a><br><a href="tel:+256772851775" style="color: #bfdbfe; text-decoration: none;">0772851775</a></span>
                             </div>
                             <div class="contact-item">
                                 <span class="contact-icon"><i data-feather="mail" class="w-4 h-4"></i></span>
