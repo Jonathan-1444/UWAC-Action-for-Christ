@@ -256,8 +256,8 @@ class WuacFooter extends HTMLElement {
                     <!-- Footer Bottom -->
                     <div class="footer-bottom">
                         <div class="footer-bottom-content">
-                            <p>© ${year} WUAC Action for Christ Uganda Limited. All rights reserved.</p>
-                        </div>
+                                <p>© ${year} WUAC Action for Christ Uganda Limited. All rights reserved. — Developed by <a href="https://jonathan-1444.github.io/Turnels/" target="_blank" rel="noopener noreferrer" style="color: #fbbf24; text-decoration: underline;">Jonah | Turnels</a></p>
+                            </div>
                         <div class="footer-bottom-links">
                             <a href="#" class="footer-bottom-link">Privacy Policy</a>
                             <a href="#" class="footer-bottom-link">Terms of Service</a>
