@@ -99,6 +99,11 @@ class WuacFooter extends HTMLElement {
                     transform: translateY(-3px);
                     border-color: #fbbf24;
                 }
+                .social-icon {
+                    font-size: 0.95rem;
+                    font-weight: 700;
+                    line-height: 1;
+                }
                 .footer-links {
                     list-style: none;
                     padding: 0;

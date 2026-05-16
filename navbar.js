@@ -11,12 +11,31 @@ class WuacNavbar extends HTMLElement {
     }
 
     render() {
+        const navItems = [
+            { label: "Home", href: "index.html", key: "home" },
+            { label: "About", href: "about.html", key: "about" },
+            { label: "Programs", href: "programs.html", key: "programs" },
+            { label: "Projects", href: "projects.html", key: "projects" },
+            { label: "Contact", href: "contact.html", key: "contact" },
+            { label: "Join Us", href: "join.html", key: "join" }
+        ];
+        const activePage = this.getAttribute('active') || '';
+        const desktopMenuLinks = navItems.map(item => `
+            <a href="${item.href}" class="nav-link${item.key === activePage ? ' active' : ''}">${item.label}</a>
+        `).join('');
+        const mobileMenuLinks = navItems.map(item => `
+            <a href="${item.href}" class="${item.key === activePage ? 'active' : ''}">${item.label}</a>
+        `).join('');
+
         this.shadowRoot.innerHTML = `
             <style>
                 :host {
                     display: block;
                 }
                 nav {
+                    position: sticky;
+                    top: 0;
+                    z-index: 50;
                     background: linear-gradient(135deg, rgba(30, 58, 138, 0.98) 0%, rgba(16, 185, 129, 0.98) 100%);
                     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
                     backdrop-filter: blur(10px);
@@ -46,6 +65,7 @@ class WuacNavbar extends HTMLElement {
                     align-items: center;
                     justify-content: center;
                     box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+                    background: white;
                 }
                 .logo-icon img {
                     width: 100%;
@@ -102,10 +122,12 @@ class WuacNavbar extends HTMLElement {
                     background: #fbbf24;
                     transition: width 0.3s ease;
                 }
-                .nav-link:hover {
+                .nav-link:hover,
+                .nav-link.active {
                     color: #fbbf24;
                 }
-                .nav-link:hover::after {
+                .nav-link:hover::after,
+                .nav-link.active::after {
                     width: 100%;
                 }
                 .donate-btn {
@@ -126,6 +148,9 @@ class WuacNavbar extends HTMLElement {
                     transform: translateY(-2px);
                     box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
                 }
+                .donate-icon {
+                    font-size: 1rem;
+                }
                 .mobile-menu-btn {
                     display: flex;
                     align-items: center;
@@ -140,6 +165,10 @@ class WuacNavbar extends HTMLElement {
                 }
                 .mobile-menu-btn:hover {
                     background: rgba(255, 255, 255, 0.2);
+                }
+                .menu-icon {
+                    font-size: 1.4rem;
+                    line-height: 1;
                 }
                 @media (min-width: 1024px) {
                     .mobile-menu-btn {
@@ -171,7 +200,8 @@ class WuacNavbar extends HTMLElement {
                     font-weight: 500;
                     transition: all 0.2s ease;
                 }
-                .mobile-menu-content a:hover {
+                .mobile-menu-content a:hover,
+                .mobile-menu-content a.active {
                     background: rgba(255, 255, 255, 0.1);
                     color: #fbbf24;
                 }
@@ -201,22 +231,16 @@ class WuacNavbar extends HTMLElement {
 
                         <!-- Desktop Menu -->
                         <div class="desktop-menu">
-                            <a href="index.html" class="nav-link">Home</a>
-                            <a href="about.html" class="nav-link">About</a>
-                            <a href="programs.html" class="nav-link">Programs</a>
-                            <a href="projects.html" class="nav-link">Projects</a>
-                            <a href="gallery.html" class="nav-link">Gallery</a>
-                            <a href="contact.html" class="nav-link">Contact</a>
-                            <a href="join.html" class="nav-link">Join Us</a>
+                            ${desktopMenuLinks}
                             <a href="donations.html" class="donate-btn">
-                                <i data-feather="heart" class="w-4 h-4"></i>
+                                <span class="donate-icon">♥</span>
                                 Donate
                             </a>
                         </div>
 
                         <!-- Mobile Menu Button -->
                         <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
-                            <i data-feather="menu" class="w-6 h-6" id="menu-icon"></i>
+                            <span id="menu-icon" class="menu-icon">☰</span>
                         </button>
                     </div>
                 </div>
@@ -224,13 +248,7 @@ class WuacNavbar extends HTMLElement {
                 <!-- Mobile Menu -->
                 <div class="mobile-menu" id="mobile-menu">
                     <div class="mobile-menu-content">
-                        <a href="index.html">Home</a>
-                        <a href="about.html">About</a>
-                        <a href="programs.html">Programs</a>
-                        <a href="projects.html">Projects</a>
-                        <a href="gallery.html">Gallery</a>
-                        <a href="contact.html">Contact</a>
-                        <a href="join.html">Join Us</a>
+                        ${mobileMenuLinks}
                         <a href="donations.html" class="mobile-donate-btn">❤️ Donate</a>
                     </div>
                 </div>
@@ -243,16 +261,11 @@ class WuacNavbar extends HTMLElement {
         const menu = this.shadowRoot.getElementById('mobile-menu');
         const icon = this.shadowRoot.getElementById('menu-icon');
 
-        if (btn && menu) {
+        if (btn && menu && icon) {
             btn.addEventListener('click', () => {
                 this.isMenuOpen = !this.isMenuOpen;
                 menu.classList.toggle('open', this.isMenuOpen);
-                if (icon) {
-                    icon.setAttribute('data-feather', this.isMenuOpen ? 'x' : 'menu');
-                    if (typeof feather !== 'undefined') {
-                        feather.replace();
-                    }
-                }
+                icon.textContent = this.isMenuOpen ? '✕' : '☰';
             });
         }
 
@@ -263,20 +276,10 @@ class WuacNavbar extends HTMLElement {
                 this.isMenuOpen = false;
                 menu.classList.remove('open');
                 if (icon) {
-                    icon.setAttribute('data-feather', 'menu');
-                    if (typeof feather !== 'undefined') {
-                        feather.replace();
-                    }
+                    icon.textContent = '☰';
                 }
             });
         });
-
-        // Initialize feather icons
-        setTimeout(() => {
-            if (typeof feather !== 'undefined') {
-                feather.replace();
-            }
-        }, 0);
     }
 }
 

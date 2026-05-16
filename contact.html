@@ -42,6 +42,8 @@
         }
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
     <style>
         .leaflet-container {
             width: 100%;
@@ -61,29 +63,7 @@
     </style>
 </head>
 <body class="min-h-screen bg-gray-50 font-sans text-gray-700">
-    <!-- Header/Navigation -->
-    <header class="sticky top-0 z-50 bg-white shadow-sm">
-        <nav class="container mx-auto px-4 py-4">
-            <div class="flex justify-between items-center">
-                <div class="flex items-center space-x-2">
-                    <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-                        <span class="text-white font-bold text-lg">W</span>
-                    </div>
-                    <div>
-                        <h1 class="font-bold text-xl text-primary">WUAC Action for Christ</h1>
-                        <p class="text-xs text-gray-500">Uganda Limited</p>
-                    </div>
-                </div>
-                <ul id="nav-list" class="hidden md:flex space-x-8"></ul>
-                <button id="mobile-menu-btn" class="md:hidden text-gray-600">
-                    <i class="fas fa-bars text-2xl"></i>
-                </button>
-            </div>
-            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
-                <ul id="mobile-nav-list" class="space-y-3"></ul>
-            </div>
-        </nav>
-    </header>
+    <wuac-navbar active="contact"></wuac-navbar>
 
     <!-- Hero Section -->
     <section class="relative py-20 md:py-28 overflow-hidden">
@@ -197,60 +177,10 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-white pt-12 pb-8">
-        <div class="container mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-                <div>
-                    <div class="flex items-center space-x-3 mb-6">
-                        <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center">
-                            <span class="text-white font-bold text-xl">W</span>
-                        </div>
-                        <div>
-                            <h3 class="font-bold text-xl">WUAC Action for Christ</h3>
-                            <p class="text-sm text-gray-300">Uganda Limited</p>
-                        </div>
-                    </div>
-                    <p class="text-gray-300">Transforming lives through faith-driven community development, health outreach, and sustainable impact.</p>
-                </div>
-                
-                <div>
-                    <h4 class="font-bold text-lg mb-6">Quick Links</h4>
-                    <ul id="footer-links-1" class="space-y-3"></ul>
-                </div>
-                
-                <div>
-                    <h4 class="font-bold text-lg mb-6">Resources</h4>
-                    <ul id="footer-links-2" class="space-y-3"></ul>
-                </div>
-                
-                <div>
-                    <h4 class="font-bold text-lg mb-6">Contact</h4>
-                    <p class="text-gray-300 mb-6">Reach out directly via our contact page for any inquiries or partnership opportunities.</p>
-                    <div id="social-links" class="flex space-x-4"></div>
-                </div>
-            </div>
-            
-            <div class="border-t border-gray-700 pt-8 text-center">
-                <p class="text-gray-400">&copy; <span id="current-year"></span> WUAC Action for Christ Uganda Limited. All rights reserved.</p>
-                <p class="text-gray-400 text-sm mt-2">Registered Nonprofit Organization | Mbarara, Uganda</p>
-            </div>
-        </div>
-    </footer>
+    <wuac-footer></wuac-footer>
 
     <script>
         // Data Layer
-        const navigationItems = [
-            { "label": "Home", "href": "index.html" },
-            { "label": "About Us", "href": "about.html" },
-            { "label": "Programs", "href": "programs.html" },
-            { "label": "Projects", "href": "projects.html" },
-            { "label": "Gallery", "href": "gallery.html" },
-            { "label": "Contact", "href": "contact.html", "active": true },
-            { "label": "Join Us", "href": "join.html" },
-            { "label": "Donate", "href": "donations.html" }
-        ];
-
         const contactCards = [
             { 
                 "icon": "fas fa-map-marker-alt", 
@@ -282,34 +212,7 @@
             }
         ];
 
-        const footerLinks1 = [
-            { "label": "Home", "href": "index.html" },
-            { "label": "About Us", "href": "about.html" },
-            { "label": "Our Programs", "href": "programs.html" },
-            { "label": "Projects", "href": "projects.html" },
-            { "label": "Gallery", "href": "gallery.html" },
-            { "label": "Join Us", "href": "join.html" },
-            { "label": "Donate", "href": "donations.html" }
-        ];
-
-        const footerLinks2 = [
-            { "label": "Get in Touch", "href": "contact.html" },
-            { "label": "Join Us", "href": "join.html" },
-            { "label": "Support Us", "href": "donations.html" },
-            { "label": "Privacy Policy", "href": "#" },
-            { "label": "Terms of Service", "href": "#" }
-        ];
-
-        const socialLinks = [];
-
         // Reusable Render Functions
-        function renderNavItems(items) {
-            return items.map(item => {
-                const activeClass = item.active ? "text-primary font-semibold" : "text-gray-600 hover:text-primary";
-                return `<li><a href="${item.href}" class="${activeClass} transition duration-200">${item.label}</a></li>`;
-            }).join("");
-        }
-
         function renderContactCards(cards) {
             return cards.map(card => `
                 <div class="bg-white rounded-2xl p-6 shadow-md card-hover border border-gray-100">
@@ -324,20 +227,6 @@
                     </div>
                     <p class="text-sm text-gray-500">${card.details}</p>
                 </div>
-            `).join("");
-        }
-
-        function renderFooterLinks(items) {
-            return items.map(item => `
-                <li><a href="${item.href}" class="text-gray-300 hover:text-white transition duration-200">${item.label}</a></li>
-            `).join("");
-        }
-
-        function renderSocialLinks(links) {
-            return links.map(link => `
-                <a href="${link.href}" class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center ${link.color} transition duration-300">
-                    <i class="${link.icon}"></i>
-                </a>
             `).join("");
         }
 
@@ -364,35 +253,10 @@
 
         // DOM Initialization
         document.addEventListener('DOMContentLoaded', function() {
-            // Render navigation
-            document.getElementById('nav-list').innerHTML = renderNavItems(navigationItems);
-            document.getElementById('mobile-nav-list').innerHTML = renderNavItems(navigationItems);
-            
-            // Render contact cards
             document.getElementById('contact-cards').innerHTML = renderContactCards(contactCards);
-            
-            // Render footer links
-            document.getElementById('footer-links-1').innerHTML = renderFooterLinks(footerLinks1);
-            document.getElementById('footer-links-2').innerHTML = renderFooterLinks(footerLinks2);
-            document.getElementById('social-links').innerHTML = renderSocialLinks(socialLinks);
-            
-            // Set current year
-            document.getElementById('current-year').textContent = new Date().getFullYear();
             
             // Initialize map
             initMap();
-            
-            // Mobile menu toggle
-            document.getElementById('mobile-menu-btn').addEventListener('click', function() {
-                const menu = document.getElementById('mobile-menu');
-                menu.classList.toggle('hidden');
-                const icon = this.querySelector('i');
-                if (menu.classList.contains('hidden')) {
-                    icon.className = 'fas fa-bars text-2xl';
-                } else {
-                    icon.className = 'fas fa-times text-2xl';
-                }
-            });
             
             // Form submission
             document.getElementById('message-form').addEventListener('submit', function(e) {
@@ -428,13 +292,6 @@
                             top: targetElement.offsetTop - 80,
                             behavior: 'smooth'
                         });
-                        
-                        // Close mobile menu if open
-                        const mobileMenu = document.getElementById('mobile-menu');
-                        if (!mobileMenu.classList.contains('hidden')) {
-                            mobileMenu.classList.add('hidden');
-                            document.querySelector('#mobile-menu-btn i').className = 'fas fa-bars text-2xl';
-                        }
                     }
                 }
             });
