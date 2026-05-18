@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Programs | WUAC Action for Christ Uganda</title>
+    <meta name="description" content="Discover WUAC's six strategic pillars: Total Health, Family Restoration, Empowered Minds, Economic Justice, Youth for Change, and Evangelism Through Love.">
+    <link rel="icon" type="image/png" href="WUAC logo.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#059669',
+                        accent: '#f59e0b',
+                        warm: '#fff7ed',
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="font-sans text-slate-700 bg-white">
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    
+    <wuac-navbar active="programs"></wuac-navbar>
+
+    <!-- Hero -->
+    <section class="relative h-[40vh] flex items-center justify-center bg-secondary">
+        <div class="absolute inset-0 opacity-20">
+            <img src="WUAC 2.jpeg" alt="Community Work" class="w-full h-full object-cover">
+        </div>
+        <div class="relative z-10 container mx-auto px-6 text-center text-white">
+            <h1 class="text-5xl md:text-6xl font-bold mb-4">Our Six Strategic Pillars</h1>
+            <p class="text-xl text-emerald-100 max-w-2xl mx-auto">Holistic interventions addressing the root causes of poverty, illness, and spiritual emptiness across Mid-Western Uganda</p>
+            <div class="flex flex-wrap gap-4 mt-8 justify-center">
+                <a href="donations.html" class="inline-flex items-center gap-2 bg-accent hover:bg-amber-400 text-primary font-bold px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg">
+                    <span>Support Our Mission</span>
+                    <i data-feather="arrow-right" class="w-5 h-5"></i>
+                </a>
+                <a href="projects.html" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border-2 border-white/30 px-8 py-4 rounded-lg transition-all">
+                    <span>View Our Projects</span>
+                    <i data-feather="play-circle" class="w-5 h-5"></i>
+                </a>
+                <a href="contact.html" class="inline-flex items-center gap-2 bg-accent/80 hover:bg-accent text-primary px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg font-bold">
+                    <span>Get In Touch</span>
+                    <i data-feather="mail" class="w-5 h-5"></i>
+                </a>
+                <a href="join.html" class="inline-flex items-center gap-2 bg-white text-secondary px-8 py-4 rounded-lg transition-all transform hover:scale-105 shadow-lg font-bold hover:bg-gray-100">
+                    <span>Join Us</span>
+                    <i data-feather="user-plus" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Grid - 6 Strategic Pillars -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Total Health -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border-t-4 border-red-500">
+                    <div class="relative h-48 overflow-hidden bg-gradient-to-br from-red-50 to-rose-50 flex items-center justify-center">
+                        <i data-feather="heart-pulse" class="w-24 h-24 text-red-300"></i>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3">Total Health</h3>
+                        <p class="text-slate-600 mb-5 leading-relaxed text-sm">Our flagship health initiative bringing comprehensive medical care, maternal health support, trauma healing, nutrition, and sanitation to remote communities through mobile clinics and community health workers.</p>
+                        <ul class="space-y-2 mb-6 text-slate-600 text-sm">
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-red-600"></i> Mobile medical clinics</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-red-600"></i> Maternal & child health</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-red-600"></i> Trauma healing programs</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-red-600"></i> Nutrition & sanitation</li>
+                        </ul>
+                        <a href="projects.html" class="inline-flex items-center text-red-600 font-bold hover:text-primary transition-colors text-sm">
+                            Learn More <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Family Restoration -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border-t-4 border-blue-500">
+                    <div class="relative h-48 overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center">
+                        <i data-feather="users" class="w-24 h-24 text-blue-300"></i>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3">Family Restoration</h3>
+                        <p class="text-slate-600 mb-5 leading-relaxed text-sm">Creating safe spaces for healing through professional counselling, domestic violence response programs, legal aid, and peace-building initiatives that restore family bonds and community harmony.</p>
+                        <ul class="space-y-2 mb-6 text-slate-600 text-sm">
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-blue-600"></i> Professional counselling</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-blue-600"></i> Domestic violence response</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-blue-600"></i> Legal aid services</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-blue-600"></i> Peace-building programs</li>
+                        </ul>
+                        <a href="about.html" class="inline-flex items-center text-blue-600 font-bold hover:text-primary transition-colors text-sm">
+                            Learn More <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Empowered Minds -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border-t-4 border-green-500">
+                    <div class="relative h-48 overflow-hidden bg-gradient-to-br from-green-50 to-emerald-50 flex items-center justify-center">
+                        <i data-feather="book" class="w-24 h-24 text-green-300"></i>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3">Empowered Minds</h3>
+                        <p class="text-slate-600 mb-5 leading-relaxed text-sm">Breaking the cycle of poverty through adult literacy programs, youth mentorship, Bible-based functional education, and leadership development that empowers minds and transforms futures.</p>
+                        <ul class="space-y-2 mb-6 text-slate-600 text-sm">
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-green-600"></i> Adult literacy classes</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-green-600"></i> Youth mentorship</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-green-600"></i> Bible-based education</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-green-600"></i> Leadership training</li>
+                        </ul>
+                        <a href="about.html" class="inline-flex items-center text-green-600 font-bold hover:text-primary transition-colors text-sm">
+                            Learn More <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Economic Justice -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border-t-4 border-amber-500">
+                    <div class="relative h-48 overflow-hidden bg-gradient-to-br from-amber-50 to-orange-50 flex items-center justify-center">
+                        <i data-feather="trending-up" class="w-24 h-24 text-amber-300"></i>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3">Economic Justice</h3>
+                        <p class="text-slate-600 mb-5 leading-relaxed text-sm">Building sustainable livelihoods through vocational skills training, entrepreneurship development, digital finance literacy, and Village Savings and Loan Associations (VSLAs).</p>
+                        <ul class="space-y-2 mb-6 text-slate-600 text-sm">
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-amber-600"></i> Vocational skills training</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-amber-600"></i> Entrepreneurship programs</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-amber-600"></i> Digital finance literacy</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-amber-600"></i> VSLAs & microfinance</li>
+                        </ul>
+                        <a href="about.html" class="inline-flex items-center text-amber-600 font-bold hover:text-primary transition-colors text-sm">
+                            Learn More <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Youth for Change -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border-t-4 border-purple-500">
+                    <div class="relative h-48 overflow-hidden bg-gradient-to-br from-purple-50 to-violet-50 flex items-center justify-center">
+                        <i data-feather="zap" class="w-24 h-24 text-purple-300"></i>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3">Youth for Change</h3>
+                        <p class="text-slate-600 mb-5 leading-relaxed text-sm">Equipping youth with life skills, mental health support, leadership training, and creative arts opportunities, empowering them to become agents of positive change.</p>
+                        <ul class="space-y-2 mb-6 text-slate-600 text-sm">
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-purple-600"></i> Life skills training</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-purple-600"></i> Mental health support</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-purple-600"></i> Leadership development</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-purple-600"></i> Creative arts programs</li>
+                        </ul>
+                        <a href="about.html" class="inline-flex items-center text-purple-600 font-bold hover:text-primary transition-colors text-sm">
+                            Learn More <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Evangelism Through Love -->
+                <div class="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border-t-4 border-pink-500">
+                    <div class="relative h-48 overflow-hidden bg-gradient-to-br from-pink-50 to-red-50 flex items-center justify-center">
+                        <i data-feather="cross" class="w-24 h-24 text-pink-300"></i>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-3">Evangelism Through Love</h3>
+                        <p class="text-slate-600 mb-5 leading-relaxed text-sm">Integrating Christ-like service with spiritual messages through church planting, media outreach, evangelism, and spiritual revival that demonstrates God's love through actions and words.</p>
+                        <ul class="space-y-2 mb-6 text-slate-600 text-sm">
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-pink-600"></i> Church planting initiatives</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-pink-600"></i> Media outreach</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-pink-600"></i> Gospel evangelism</li>
+                            <li class="flex items-center gap-2"><i data-feather="check" class="w-4 h-4 text-pink-600"></i> Spiritual revival programs</li>
+                        </ul>
+                        <a href="about.html" class="inline-flex items-center text-pink-600 font-bold hover:text-primary transition-colors text-sm">
+                            Learn More <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-14 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="donations.html" class="inline-flex items-center gap-2 bg-accent hover:bg-amber-400 text-primary font-bold px-6 py-3 rounded-full transition-all transform hover:scale-105 shadow-lg">
+                    <i data-feather="heart" class="w-5 h-5"></i>
+                    Support Our Mission
+                </a>
+                <a href="projects.html" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-slate-900 border border-slate-300 px-6 py-3 rounded-full transition-all">
+                    <i data-feather="play-circle" class="w-5 h-5"></i>
+                    View Our Projects
+                </a>
+                <a href="programs.html" class="inline-flex items-center gap-2 bg-secondary/80 hover:bg-secondary text-white px-6 py-3 rounded-full transition-all">
+                    <i data-feather="briefcase" class="w-5 h-5"></i>
+                    Explore Programs
+                </a>
+                <a href="join.html" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-700 text-white px-6 py-3 rounded-full transition-all">
+                    <i data-feather="user-plus" class="w-5 h-5"></i>
+                    Join Us
+                </a>
+                <a href="contact.html" class="inline-flex items-center gap-2 bg-accent/80 hover:bg-accent text-primary px-6 py-3 rounded-full transition-all">
+                    <i data-feather="mail" class="w-5 h-5"></i>
+                    Get In Touch
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <wuac-footer></wuac-footer>
+
+    <script src="script.js"></script>
+    <script>feather.replace();</script>
+</body>
+</html>

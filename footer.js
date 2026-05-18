@@ -200,7 +200,7 @@ class WuacFooter extends HTMLElement {
                                 </div>
                             </div>
                             <p class="footer-description">
-                                Bringing hope, health, and transformation to Mid-Western Uganda through Christ-centered community development since 2008.
+                                WUAC ACTION FOR CHRIST UGANDA LIMITED: Healing. Empowered. Sent – For Such a Time as This. Christ-centred nonprofit transforming vulnerable communities across Mid-Western Uganda through holistic development, health services, education, and spiritual revival.
                             </p>
                         </div>
 
@@ -219,18 +219,18 @@ class WuacFooter extends HTMLElement {
 
                         <!-- Contact Section -->
                         <div class="footer-section">
-                            <h4>Contact Info</h4>
+                            <h4>Contact Us</h4>
                             <div class="contact-item">
                                 <span class="contact-icon"><i data-feather="map-pin" class="w-4 h-4"></i></span>
-                                <span>P.O. Box 123<br>Mbarara, Uganda</span>
+                                <span>Kamwenge, Uganda<br>P.O. Box 391103<br>Fort Portal Tourism City</span>
                             </div>
                             <div class="contact-item">
                                 <span class="contact-icon"><i data-feather="phone" class="w-4 h-4"></i></span>
-                                <span><a href="tel:+256773017946" style="color: #bfdbfe; text-decoration: none;">0773017946</a><br><a href="tel:+256772851775" style="color: #bfdbfe; text-decoration: none;">0772851775</a></span>
+                                <span><a href="tel:+256773017946" style="color: #bfdbfe; text-decoration: none;">+256 773 017 946</a><br><a href="tel:+256706836228" style="color: #bfdbfe; text-decoration: none;">+256 706 836 228</a></span>
                             </div>
                             <div class="contact-item">
                                 <span class="contact-icon"><i data-feather="mail" class="w-4 h-4"></i></span>
-                                <span><a href="mailto:atujonah3@gmail.com" style="color: #bfdbfe; text-decoration: none;">atujonah3@gmail.com</a></span>
+                                <span><a href="mailto:wuacforchristug@gmail.com" style="color: #bfdbfe; text-decoration: none;">wuacforchristug@gmail.com</a></span>
                             </div>
                         </div>
 
