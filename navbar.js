@@ -16,7 +16,7 @@ class WuacNavbar extends HTMLElement {
             { label: "About", href: "about.html", key: "about" },
             { label: "Programs", href: "programs.html", key: "programs" },
             { label: "Projects", href: "projects.html", key: "projects" },
-            { label: "Contact", href: "contact.html", key: "contact" },
+            { label: "Contact Us", href: "contact.html", key: "contact" },
             { label: "Join Us", href: "join.html", key: "join" }
         ];
         const activePage = this.getAttribute('active') || '';

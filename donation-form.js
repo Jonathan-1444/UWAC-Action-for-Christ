@@ -11,6 +11,44 @@ class WuacDonationForm extends HTMLElement {
         this.render();
         this.attachEventListeners();
         this.updateAmountDisplay();
+        this.handleSuccessfulRedirect();
+    }
+
+    handleSuccessfulRedirect() {
+        const params = new URLSearchParams(window.location.search);
+        const paymentStatus = params.get('payment');
+        const pendingDonation = sessionStorage.getItem('wuac-donation-data');
+
+        if (paymentStatus === 'success' && pendingDonation) {
+            try {
+                const data = JSON.parse(pendingDonation);
+                sessionStorage.removeItem('wuac-donation-data');
+                this.showSuccessModal(data);
+                window.showToast('Thank you for your donation. Your payment was completed successfully.', 'success');
+            } catch (error) {
+                console.error('Unable to restore donation success state', error);
+            }
+        } else if (paymentStatus === 'cancelled') {
+            window.showToast('Donation cancelled. You can try again anytime.', 'error');
+        }
+    }
+
+    async createCheckoutSession(donationData) {
+        const response = await fetch('/api/create-checkout-session', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(donationData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.session || !result.session.url) {
+            throw new Error(result.error || 'Unable to start secure checkout');
+        }
+
+        return result.session;
     }
 
     render() {
@@ -636,50 +674,29 @@ class WuacDonationForm extends HTMLElement {
         }
 
         try {
-            // Branch by payment method
-            if (['mtn', 'airtel'].includes(this.selectedPaymentMethod)) {
-                // Simulate initiating a mobile money collection request
-                await this.initiateMobileMoney(donationData);
+            if (['card', 'paypal'].includes(this.selectedPaymentMethod)) {
+                window.showToast('Redirecting you to our secure checkout...', 'success');
+                const session = await this.createCheckoutSession(donationData);
+                sessionStorage.setItem('wuac-donation-data', JSON.stringify(donationData));
+                window.location.assign(session.url);
+                return;
+            }
 
-                // After confirmation, send emails and show success
+            if (['mtn', 'airtel'].includes(this.selectedPaymentMethod)) {
+                await this.initiateMobileMoney(donationData);
                 await window.simulateEmailSending(donationData);
                 this.showSuccessModal(donationData);
                 window.showToast('Donation received via Mobile Money. Thank you!', 'success');
-            } else if (this.selectedPaymentMethod === 'card') {
-                // Simulate card processing (demo only)
-                try {
-                    await this.simulateCardProcessing(donationData);
-                    await window.simulateEmailSending(donationData);
-                    this.showSuccessModal(donationData);
-                    window.showToast('Donation processed by card. Thank you!', 'success');
-                } catch (err) {
-                    window.showToast(err.message || 'Card payment failed', 'error');
-                    throw err;
-                }
-            } else if (this.selectedPaymentMethod === 'paypal') {
-                // Simulate PayPal approval flow (demo)
-                try {
-                    await this.simulateCardProcessing(donationData);
-                    await window.simulateEmailSending(donationData);
-                    this.showSuccessModal(donationData);
-                    window.showToast('Donation processed via PayPal. Thank you!', 'success');
-                } catch (err) {
-                    window.showToast(err.message || 'PayPal payment failed', 'error');
-                    throw err;
-                }
             } else if (this.selectedPaymentMethod === 'bank') {
-                // Simulated bank processing
-                const bankResult = await this.simulateBankProcessing(donationData);
+                await this.simulateBankProcessing(donationData);
                 await window.simulateEmailSending(donationData);
                 this.showSuccessModal(donationData);
                 window.showToast('Bank transfer noted. We will confirm receipt.', 'success');
             } else {
-                // Fallback
                 await window.simulateEmailSending(donationData);
                 this.showSuccessModal(donationData);
             }
 
-            // Reset form to defaults
             this.shadowRoot.getElementById('donation-form').reset();
             this.selectedAmount = 50000;
             this.selectedPaymentMethod = '';
@@ -692,7 +709,7 @@ class WuacDonationForm extends HTMLElement {
             if (reminderEl) reminderEl.style.display = 'none';
 
         } catch (error) {
-            window.showToast('Something went wrong. Please try again.', 'error');
+            window.showToast(error.message || 'Something went wrong. Please try again.', 'error');
         } finally {
             submitBtn.disabled = false;
             btnText.textContent = 'Complete Donation';

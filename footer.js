@@ -238,7 +238,7 @@ class WuacFooter extends HTMLElement {
                         <div class="footer-section">
                             <h4>Resources</h4>
                             <ul class="footer-links">
-                                <li><a href="contact.html" class="footer-link">Get in Touch</a></li>
+                                <li><a href="contact.html" class="footer-link">Contact Us</a></li>
                                 <li><a href="join.html" class="footer-link">Join Us</a></li>
                                 <li><a href="donations.html" class="footer-link">Support Us</a></li>
                                 <li><a href="#" class="footer-link">Privacy Policy</a></li>
