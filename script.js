@@ -83,7 +83,7 @@ This donation was submitted through the online portal.
                 console.log(`Body:
 Dear ${donationData.name},
 
-Thank you for your generous support. Your gift is restoring hope, dignity, and health to families in Mid-Western Uganda. May God richly bless you.
+Thank you for your generous support. Your gift is restoring hope, dignity, and health to families in Western Uganda. May God richly bless you.
 
 Donation Details:
 Amount: ${donationData.amount} UGX
